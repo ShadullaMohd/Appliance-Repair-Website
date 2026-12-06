@@ -76,7 +76,7 @@ export default function ContactUsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             {/* Contact Channels & NAP Details */}
-            <div className="lg:col-span-5 space-y-5">
+            <div className="min-w-0 lg:col-span-5 space-y-5">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <h2 className="text-xl font-bold text-[#0F2A4A]">
                   Direct Contact Channels
@@ -214,7 +214,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* Enquiry & Booking Form */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <BookingForm sourcePage="contact-us" />
             </div>
           </div>

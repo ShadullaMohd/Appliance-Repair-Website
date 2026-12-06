@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
+import { AREA_HUBS } from "@/lib/area-hubs";
 import { BLOG_POSTS } from "@/lib/blog";
 import { BUSINESS_CONFIG } from "@/lib/constants";
 import { REPAIR_SERVICES } from "@/lib/services";
@@ -55,6 +56,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
+  const areaHubRoutes: MetadataRoute.Sitemap = AREA_HUBS.map((hub) => ({
+    url: `${baseUrl}/service-areas/${hub.slug}`,
+    lastModified: generatedAt,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt),
@@ -63,5 +71,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: [`${baseUrl}${post.featuredImage}`],
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...areaHubRoutes, ...blogRoutes];
 }

@@ -3,6 +3,7 @@ import { CalendarCheck2, CheckCircle2, Clock, MapPin } from "lucide-react";
 import { ActionLinkButton } from "@/components/common/Button";
 import { CallButton } from "@/components/common/CallButton";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
+import { QuickAreaServiceFinder } from "@/components/common/QuickAreaServiceFinder";
 import { BUSINESS_CONFIG } from "@/lib/constants";
 
 export function Hero() {
@@ -11,7 +12,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Hero Content */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-[#EFF6FF] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E40AF]">
               <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Hyderabad Doorstep Home Appliance Service</span>
@@ -57,6 +58,8 @@ export function Hero() {
               />
             </div>
 
+            <QuickAreaServiceFinder />
+
             {/* Factual Service Highlights */}
             <div className="mt-8 grid grid-cols-1 gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2">
               <div className="flex items-start gap-2.5 text-sm text-slate-700">
@@ -97,7 +100,7 @@ export function Hero() {
           </div>
 
           {/* Hero Photography */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-md">
               <Image
                 src="/images/hero-appliance-repair.jpg"

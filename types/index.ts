@@ -93,6 +93,24 @@ export interface ServiceLocality {
   confirmed: boolean;
 }
 
+export interface AreaHubPageData {
+  slug: string;
+  zone: HyderabadZone;
+  shortName: string;
+  h1: string;
+  seoTitle: string;
+  seoDescription: string;
+  heroSubtitle: string;
+  defaultBookingArea: string;
+  distanceNote: string;
+  localSummaryHeading: string;
+  localSummaryParagraphs: string[];
+  localConditionsHeading: string;
+  localConditionsBullets: string[];
+  keyRoutesAndLandmarks: string[];
+  faqs: FAQItem[];
+}
+
 export interface TestimonialItem {
   id: string;
   customerName: string;

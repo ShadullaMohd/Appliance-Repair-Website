@@ -153,3 +153,127 @@ export const HYDERABAD_ZONES: HyderabadZone[] = [
 export function hasCustomActiveAreaFilter(): boolean {
   return Boolean(parseConfiguredAreaFilter());
 }
+
+const LOCALITY_SEARCH_ALIASES: Record<string, string> = {
+  charminar: "charminar",
+  "old city": "old-city",
+  "shah ali banda": "old-city",
+  shalibanda: "old-city",
+  falaknuma: "falaknuma",
+  falaknama: "falaknuma",
+  uppuguda: "uppuguda",
+  "uppu guda": "uppuguda",
+  aliabad: "aliabad",
+  "alia bhat": "aliabad",
+  aliabhat: "aliabad",
+  bahadurpura: "bahadurpura",
+  "bahadur pura": "bahadurpura",
+  chandrayangutta: "chandrayangutta",
+  "chandran gutta": "chandrayangutta",
+  chandrangutta: "chandrayangutta",
+  balapur: "balapur",
+  tukkuguda: "tukkuguda",
+  thukkuguda: "tukkuguda",
+  "santosh nagar": "santosh-nagar",
+  "santhosh nagar": "santosh-nagar",
+  santoshnagar: "santosh-nagar",
+  attapur: "attapur",
+  "hasan nagar": "hasan-nagar",
+  hasannagar: "hasan-nagar",
+  mehdipatnam: "mehdipatnam",
+  mehidipatnam: "mehdipatnam",
+  mehidipatuma: "mehdipatnam",
+  "begum bazaar": "begum-bazaar",
+  "begum bazar": "begum-bazaar",
+  "begum bagar": "begum-bazaar",
+  koti: "koti",
+  kachiguda: "kachiguda",
+  malakpet: "malakpet",
+  mallakpet: "malakpet",
+  amberpet: "amberpet",
+};
+
+export function findLocalityBySlugOrQuery(
+  input: string
+): ServiceLocality | undefined {
+  const normalized = input.trim().toLowerCase();
+  if (!normalized) return undefined;
+
+  const localities = getConfirmedLocalities();
+
+  const exactMatch = localities.find(
+    (loc) =>
+      loc.slug === normalized || loc.name.toLowerCase() === normalized
+  );
+  if (exactMatch) return exactMatch;
+
+  for (const [alias, targetSlug] of Object.entries(LOCALITY_SEARCH_ALIASES)) {
+    if (normalized.includes(alias)) {
+      const matched = localities.find((loc) => loc.slug === targetSlug);
+      if (matched) return matched;
+    }
+  }
+
+  return localities.find(
+    (loc) =>
+      normalized.includes(loc.name.toLowerCase()) ||
+      loc.nearbyLandmarks.toLowerCase().includes(normalized)
+  );
+}
+
+export interface DetectedServiceMatch {
+  label: string;
+  href: string;
+}
+
+export function detectServiceFromQuery(
+  input: string
+): DetectedServiceMatch | undefined {
+  const normalized = input.trim().toLowerCase();
+  if (!normalized) return undefined;
+
+  if (
+    /\bac\b/.test(normalized) ||
+    normalized.includes("air conditioner") ||
+    normalized.includes("split ac") ||
+    normalized.includes("window ac")
+  ) {
+    return {
+      label: "AC Repair & Service",
+      href: "/ac-repair-hyderabad",
+    };
+  }
+
+  if (
+    normalized.includes("washing") ||
+    normalized.includes("washer") ||
+    normalized.includes("front load") ||
+    normalized.includes("top load")
+  ) {
+    return {
+      label: "Washing Machine Repair",
+      href: "/washing-machine-repair-hyderabad",
+    };
+  }
+
+  if (
+    normalized.includes("geyser") ||
+    normalized.includes("geaser") ||
+    normalized.includes("water heater") ||
+    normalized.includes("heater")
+  ) {
+    return {
+      label: "Geyser / Water Heater Repair",
+      href: "/geyser-repair-hyderabad",
+    };
+  }
+
+  if (normalized.includes("microwave") || normalized.includes("oven")) {
+    return {
+      label: "Microwave Oven Repair",
+      href: "/microwave-oven-repair-hyderabad",
+    };
+  }
+
+  return undefined;
+}

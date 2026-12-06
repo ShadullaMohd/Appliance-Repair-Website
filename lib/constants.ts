@@ -13,10 +13,15 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   whatsappNumber:
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91 88867 86774",
   email: process.env.NEXT_PUBLIC_EMAIL || "shaikasif4080@gmail.com",
-  address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "[BUSINESS_ADDRESS]",
+  address:
+    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+    "Charminar, Hyderabad, Telangana 500002",
   googleMapsUrl:
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "[GOOGLE_MAPS_URL]",
-  workingHours: process.env.NEXT_PUBLIC_WORKING_HOURS || "[WORKING_HOURS]",
+    process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
+    "https://maps.google.com/maps?q=Charminar,Hyderabad,Telangana&z=14&output=embed",
+  workingHours:
+    process.env.NEXT_PUBLIC_WORKING_HOURS ||
+    "Sunday to Sunday, 7:00 AM – 10:00 PM",
   serviceAreasLabel:
     process.env.NEXT_PUBLIC_SERVICE_AREAS ||
     "Charminar & within 20 km across Hyderabad",
@@ -115,6 +120,15 @@ export function getGoogleMapsExternalUrl(
   url: string = BUSINESS_CONFIG.googleMapsUrl
 ): string | null {
   if (!isValidHttpUrl(url)) return null;
+  try {
+    const parsed = new URL(url);
+    const query = parsed.searchParams.get("q");
+    if (parsed.searchParams.get("output") === "embed" && query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+  } catch {
+    // Fall back to raw URL
+  }
   return url;
 }
 

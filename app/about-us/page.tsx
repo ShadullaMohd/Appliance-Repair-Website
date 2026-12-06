@@ -54,7 +54,7 @@ export default function AboutUsPage() {
           <Breadcrumbs items={breadcrumbs} />
 
           <div className="mt-3 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <span className="inline-flex items-center rounded-full bg-[#EFF6FF] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1E40AF]">
                 About Our Service
               </span>
@@ -98,7 +98,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
                 <Image
                   src="/images/hero-appliance-repair.jpg"
@@ -170,7 +170,7 @@ export default function AboutUsPage() {
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <h2 className="text-2xl font-bold text-[#0F2A4A] sm:text-3xl">
                 Why Households Across Hyderabad Contact Us
               </h2>
@@ -231,7 +231,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            <aside className="lg:col-span-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+            <aside className="min-w-0 lg:col-span-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
               <div className="flex items-center gap-2 text-[#1E40AF]">
                 <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <h2 className="text-xl font-bold text-[#0F2A4A]">

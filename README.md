@@ -20,6 +20,7 @@ SEO-first Next.js App Router website for a residential home appliance repair bus
 - `/about-us` — Independent service overview & values
 - `/contact-us` — Direct call/WhatsApp links, optional Google Maps embed & booking form
 - `/service-areas` — Filterable Hyderabad service locality directory
+- `/service-areas/[zoneSlug]` — Four Charminar-radius regional service hub landing pages
 - `/blog` & `/blog/[slug]` — 8 appliance troubleshooting and maintenance guides
 - `/sitemap.xml` & `/robots.txt` — Dynamic XML sitemap and crawler directives
 - `/api/booking` — Server-validated service enquiry route with spam protection & rate limiting

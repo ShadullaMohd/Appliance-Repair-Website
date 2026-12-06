@@ -101,24 +101,24 @@ export function Header() {
       </div>
 
       {/* Main Sticky Navigation */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-2"
+          className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2"
         >
           <Image
             src="/icons/brand-mark.svg"
             alt={`${BUSINESS_CONFIG.name} logo`}
             width={40}
             height={40}
-            className="h-10 w-10 rounded-xl shrink-0"
+            className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl shrink-0"
             priority
           />
-          <div className="leading-tight">
-            <span className="block text-base sm:text-lg font-bold text-[#0F2A4A]">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate text-sm sm:text-lg font-bold text-[#0F2A4A]">
               {BUSINESS_CONFIG.name}
             </span>
-            <span className="block text-[11px] sm:text-xs font-medium text-slate-600">
+            <span className="block truncate text-[11px] sm:text-xs font-medium text-slate-600">
               Hyderabad Appliance Repair
             </span>
           </div>
@@ -127,11 +127,11 @@ export function Header() {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
         >
           <Link
             href="/"
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
               pathname === "/"
                 ? "bg-[#EFF6FF] text-[#1E40AF]"
                 : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -151,7 +151,7 @@ export function Header() {
                   prev === pathname ? null : pathname
                 )
               }
-              className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 isServiceActive || servicesOpen
                   ? "bg-[#EFF6FF] text-[#1E40AF]"
                   : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -201,7 +201,7 @@ export function Header() {
 
           <Link
             href="/about-us"
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
               pathname === "/about-us"
                 ? "bg-[#EFF6FF] text-[#1E40AF]"
                 : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -212,7 +212,7 @@ export function Header() {
 
           <Link
             href="/service-areas"
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
               pathname === "/service-areas"
                 ? "bg-[#EFF6FF] text-[#1E40AF]"
                 : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -223,7 +223,7 @@ export function Header() {
 
           <Link
             href="/blog"
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
               pathname.startsWith("/blog")
                 ? "bg-[#EFF6FF] text-[#1E40AF]"
                 : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -234,7 +234,7 @@ export function Header() {
 
           <Link
             href="/contact-us"
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
               pathname === "/contact-us"
                 ? "bg-[#EFF6FF] text-[#1E40AF]"
                 : "text-slate-700 hover:bg-slate-100 hover:text-[#0F2A4A]"
@@ -245,7 +245,7 @@ export function Header() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden sm:flex items-center gap-2.5">
+        <div className="hidden sm:flex shrink-0 items-center gap-2">
           <a
             href={getPhoneHref()}
             onClick={() =>
@@ -254,14 +254,14 @@ export function Header() {
                 source: "header_cta",
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F2A4A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#163A63] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3 xl:px-4 py-2.5 text-xs xl:text-sm font-semibold text-white hover:bg-[#163A63] transition-colors whitespace-nowrap"
           >
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Call Now</span>
           </a>
           <Link
             href={bookAnchor}
-            className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+            className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#C2410C] px-3 xl:px-4 py-2.5 text-xs xl:text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
           >
             Book a Repair
           </Link>

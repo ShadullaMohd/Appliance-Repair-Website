@@ -34,7 +34,7 @@ export function getButtonClasses(
   className: string = ""
 ): string {
   return [
-    "inline-flex items-center justify-center gap-2.5 rounded-xl font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold text-center leading-snug transition-colors duration-150 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 disabled:cursor-not-allowed",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,

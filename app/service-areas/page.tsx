@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/common/JsonLd";
 import { CallButton } from "@/components/common/CallButton";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 import { ServiceAreasExplorer } from "@/components/areas/ServiceAreasExplorer";
+import { AREA_HUBS } from "@/lib/area-hubs";
 import { APPLIANCE_NAV_LINKS, BUSINESS_CONFIG } from "@/lib/constants";
 import {
   getConfirmedLocalities,
@@ -106,6 +107,41 @@ export default function ServiceAreasPage() {
 
       <section className="bg-[#F8FAFC] py-12 sm:py-16 border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <h2 className="text-2xl font-bold text-[#0F2A4A]">
+              Explore Regional Service Hubs Around Charminar
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600">
+              Open a regional hub below for area-specific appliance insights,
+              localities covered, and localized enquiry booking.
+            </p>
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {AREA_HUBS.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  href={`/service-areas/${hub.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-blue-300 hover:bg-[#EFF6FF]"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#C2410C]">
+                      {hub.zone}
+                    </p>
+                    <h3 className="mt-1.5 text-base font-bold text-[#0F2A4A] group-hover:text-[#1E40AF]">
+                      {hub.shortName}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-slate-600">
+                      {hub.distanceNote}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#1E40AF]">
+                    <span>View Zone Details</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <ServiceAreasExplorer localities={confirmedLocalities} />
         </div>
       </section>

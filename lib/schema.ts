@@ -48,6 +48,9 @@ export function buildBaseSiteSchema() {
       streetAddress: BUSINESS_CONFIG.address,
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
+      ...(BUSINESS_CONFIG.address.includes("500002")
+        ? { postalCode: "500002" }
+        : {}),
       addressCountry: "IN",
     },
     knowsAbout: [
@@ -68,7 +71,23 @@ export function buildBaseSiteSchema() {
   }
 
   if (!isPlaceholderValue(BUSINESS_CONFIG.workingHours)) {
-    localBusiness.openingHours = BUSINESS_CONFIG.workingHours;
+    localBusiness.openingHours = "Mo-Su 07:00-22:00";
+    localBusiness.openingHoursSpecification = [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "07:00",
+        closes: "22:00",
+      },
+    ];
   }
 
   if (isValidHttpUrl(BUSINESS_CONFIG.googleMapsUrl)) {

@@ -62,7 +62,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
       <section className="bg-[#F8FAFC] py-14 sm:py-16 border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <h2 className="text-2xl font-bold text-[#0F2A4A] sm:text-3xl">
                 {service.overviewHeading}
               </h2>
@@ -73,7 +73,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               </div>
             </div>
 
-            <aside className="lg:col-span-5 rounded-2xl border border-blue-200 bg-white p-6 shadow-xs">
+            <aside className="min-w-0 lg:col-span-5 rounded-2xl border border-blue-200 bg-white p-6 shadow-xs">
               <div className="flex items-center gap-2.5 text-[#1E40AF]">
                 <Info className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <h3 className="text-lg font-bold text-[#0F2A4A]">
@@ -156,7 +156,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
       />
 
       {/* Service Areas */}
-      <ServiceAreas />
+      <ServiceAreas serviceSlug={service.slug} />
 
       {/* FAQs */}
       <FAQ
@@ -170,7 +170,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Related Guides */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <h2 className="text-xl font-bold text-[#0F2A4A] sm:text-2xl">
                 Helpful Guides &amp; Troubleshooting Articles
               </h2>
@@ -197,7 +197,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
             </div>
 
             {/* Other Services & Key Site Links */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <h2 className="text-xl font-bold text-[#0F2A4A] sm:text-2xl">
                 Other Appliance Repair Services in Hyderabad
               </h2>

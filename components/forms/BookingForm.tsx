@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
   Loader2,
+  LocateFixed,
   MessageCircle,
   Phone,
   Send,
@@ -18,7 +21,10 @@ import {
   type BookingFormValues,
   type BookingParsedValues,
 } from "@/lib/validations";
-import { getConfirmedLocalities } from "@/lib/locations";
+import {
+  findLocalityBySlugOrQuery,
+  getConfirmedLocalities,
+} from "@/lib/locations";
 import {
   BUSINESS_CONFIG,
   getPhoneHref,
@@ -29,8 +35,28 @@ import type { BookingEnquiryResponse } from "@/types";
 
 interface BookingFormProps {
   defaultAppliance?: (typeof APPLIANCE_OPTIONS)[number];
+  defaultArea?: string;
   sourcePage?: string;
   compactHeader?: boolean;
+}
+
+function BookingAreaQuerySync({
+  onAreaSync,
+}: {
+  onAreaSync: (areaName: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const areaQuery = searchParams.get("area") || "";
+
+  useEffect(() => {
+    if (!areaQuery) return;
+    const matched = findLocalityBySlugOrQuery(areaQuery);
+    if (matched) {
+      onAreaSync(matched.name);
+    }
+  }, [areaQuery, onAreaSync]);
+
+  return null;
 }
 
 function subscribeToNoop() {
@@ -50,16 +76,29 @@ function getServerTodayIso(): string {
 
 export function BookingForm({
   defaultAppliance = "Washing Machine",
+  defaultArea,
   sourcePage = "website",
   compactHeader = false,
 }: BookingFormProps) {
   const confirmedLocalities = getConfirmedLocalities();
+  const initialArea =
+    (defaultArea &&
+      confirmedLocalities.find(
+        (loc) => loc.name.toLowerCase() === defaultArea.toLowerCase()
+      )?.name) ||
+    confirmedLocalities[0]?.name ||
+    "";
   const todayIso = useSyncExternalStore(
     subscribeToNoop,
     getClientTodayIso,
     getServerTodayIso
   );
   const [customAreaMode, setCustomAreaMode] = useState(false);
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationFeedback, setLocationFeedback] = useState<{
+    type: "success" | "info";
+    text: string;
+  } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
     response: BookingEnquiryResponse;
@@ -80,9 +119,10 @@ export function BookingForm({
       phoneNumber: "",
       appliance: defaultAppliance,
       problem: PROBLEMS_BY_APPLIANCE[defaultAppliance][0],
-      area: confirmedLocalities[0]?.name || "",
+      area: initialArea,
       preferredDate: "",
       additionalDetails: "",
+      exactLocationUrl: "",
       companyWebsite: "",
     },
   });
@@ -98,6 +138,84 @@ export function BookingForm({
     control,
     name: "appliance",
   });
+
+  const selectedArea = useWatch({
+    control,
+    name: "area",
+  });
+
+  const liveFormValues = useWatch({
+    control,
+  });
+
+  function handleDetectLocation() {
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setLocationFeedback({
+        type: "info",
+        text: "GPS detection is not supported in this browser. You can leave this blank or paste a Google Maps link.",
+      });
+      return;
+    }
+
+    setIsLocating(true);
+    setLocationFeedback(null);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude.toFixed(6);
+        const lng = position.coords.longitude.toFixed(6);
+        const mapsPinUrl = `https://maps.google.com/?q=${lat},${lng}`;
+        setValue("exactLocationUrl", mapsPinUrl, { shouldValidate: true });
+        setIsLocating(false);
+        setLocationFeedback({
+          type: "success",
+          text: `Exact location pin captured (~${Math.round(position.coords.accuracy)}m accuracy).`,
+        });
+      },
+      () => {
+        setIsLocating(false);
+        setLocationFeedback({
+          type: "info",
+          text: "Location permission was skipped or unavailable. This field is optional—you can leave it empty or paste a Google Maps link.",
+        });
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 60000,
+      }
+    );
+  }
+
+  function buildWhatsAppSummaryText(fields: {
+    referenceId?: string;
+    customerName?: string;
+    phoneNumber?: string;
+    appliance?: string;
+    problem?: string;
+    area?: string;
+    preferredDate?: string;
+    exactLocationUrl?: string;
+    additionalDetails?: string;
+  }): string {
+    return [
+      fields.referenceId
+        ? `Hello ${BUSINESS_CONFIG.name}, I submitted a service enquiry (Ref: ${fields.referenceId}).`
+        : `Hello ${BUSINESS_CONFIG.name}, I need appliance repair service in Hyderabad.`,
+      fields.customerName ? `Name: ${fields.customerName}` : "",
+      fields.phoneNumber ? `Phone: ${fields.phoneNumber}` : "",
+      fields.appliance ? `Appliance: ${fields.appliance}` : "",
+      fields.problem ? `Issue: ${fields.problem}` : "",
+      fields.area ? `Area: ${fields.area}, Hyderabad` : "",
+      fields.preferredDate ? `Preferred Date: ${fields.preferredDate}` : "",
+      fields.exactLocationUrl
+        ? `Exact Location: ${fields.exactLocationUrl}`
+        : "",
+      fields.additionalDetails ? `Notes: ${fields.additionalDetails}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
 
   const problemOptions =
     PROBLEMS_BY_APPLIANCE[selectedAppliance || defaultAppliance] ||
@@ -154,18 +272,17 @@ export function BookingForm({
 
   if (submittedResult) {
     const { response, data } = submittedResult;
-    const prefilledWaText = [
-      `Hello, I just submitted a service enquiry (Ref: ${response.referenceId ?? "WEB"}).`,
-      `Name: ${data.customerName}`,
-      `Phone: ${data.phoneNumber}`,
-      `Appliance: ${data.appliance}`,
-      `Issue: ${data.problem}`,
-      `Area: ${data.area}, Hyderabad`,
-      `Preferred Date: ${data.preferredDate}`,
-      data.additionalDetails ? `Notes: ${data.additionalDetails}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const prefilledWaText = buildWhatsAppSummaryText({
+      referenceId: response.referenceId ?? "WEB",
+      customerName: data.customerName,
+      phoneNumber: data.phoneNumber,
+      appliance: data.appliance,
+      problem: data.problem,
+      area: data.area,
+      preferredDate: data.preferredDate,
+      exactLocationUrl: data.exactLocationUrl,
+      additionalDetails: data.additionalDetails,
+    });
 
     return (
       <div
@@ -221,6 +338,22 @@ export function BookingForm({
               <dt className="inline font-medium text-slate-500">Date: </dt>
               <dd className="inline text-slate-800">{data.preferredDate}</dd>
             </div>
+            {data.exactLocationUrl ? (
+              <div className="sm:col-span-2">
+                <dt className="inline font-medium text-slate-500">
+                  Exact Location:{" "}
+                </dt>
+                <dd className="inline break-all text-[#1E40AF] underline">
+                  <a
+                    href={data.exactLocationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {data.exactLocationUrl}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </div>
 
@@ -264,12 +397,14 @@ export function BookingForm({
                 phoneNumber: "",
                 appliance: defaultAppliance,
                 problem: PROBLEMS_BY_APPLIANCE[defaultAppliance][0],
-                area: confirmedLocalities[0]?.name || "",
+                area: initialArea,
                 preferredDate: todayIso,
                 additionalDetails: "",
+                exactLocationUrl: "",
                 companyWebsite: "",
               });
               setCustomAreaMode(false);
+              setLocationFeedback(null);
             }}
             className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
@@ -284,8 +419,16 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8"
     >
+      <Suspense fallback={null}>
+        <BookingAreaQuerySync
+          onAreaSync={(areaName) => {
+            setCustomAreaMode(false);
+            setValue("area", areaName, { shouldValidate: false });
+          }}
+        />
+      </Suspense>
       {!compactHeader ? (
         <div className="mb-6">
           <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
@@ -322,7 +465,7 @@ export function BookingForm({
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {/* Customer Name */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`customerName-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -350,7 +493,7 @@ export function BookingForm({
         </div>
 
         {/* Phone Number */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`phoneNumber-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -379,7 +522,7 @@ export function BookingForm({
         </div>
 
         {/* Select Appliance */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`appliance-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -406,7 +549,7 @@ export function BookingForm({
         </div>
 
         {/* Select Problem */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`problem-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -433,7 +576,7 @@ export function BookingForm({
         </div>
 
         {/* Hyderabad Area / Location */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`area-select-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -444,7 +587,7 @@ export function BookingForm({
             <select
               id={`area-select-${sourcePage}`}
               aria-invalid={Boolean(errors.area)}
-              defaultValue={confirmedLocalities[0]?.name || ""}
+              value={selectedArea || initialArea}
               onChange={(e) => {
                 if (e.target.value === "__other__") {
                   setCustomAreaMode(true);
@@ -476,7 +619,7 @@ export function BookingForm({
                 type="button"
                 onClick={() => {
                   setCustomAreaMode(false);
-                  setValue("area", confirmedLocalities[0]?.name || "Hyderabad", {
+                  setValue("area", initialArea || "Hyderabad", {
                     shouldValidate: true,
                   });
                 }}
@@ -494,7 +637,7 @@ export function BookingForm({
         </div>
 
         {/* Preferred Service Date */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`preferredDate-${sourcePage}`}
             className="block text-sm font-semibold text-slate-800"
@@ -506,7 +649,7 @@ export function BookingForm({
             type="date"
             min={todayIso}
             aria-invalid={Boolean(errors.preferredDate)}
-            className={`mt-1.5 block w-full rounded-xl border px-3.5 py-2.5 text-base text-slate-900 ${
+            className={`mt-1.5 block w-full min-w-0 max-w-full rounded-xl border px-3.5 py-2.5 text-base text-slate-900 ${
               errors.preferredDate
                 ? "border-red-500 bg-red-50/40"
                 : "border-slate-300 bg-white focus:border-[#1D4ED8]"
@@ -519,6 +662,99 @@ export function BookingForm({
             </p>
           ) : null}
         </div>
+      </div>
+
+      {/* Exact Location Pin / Map Link (Optional) */}
+      <div className="mt-5">
+        <label
+          htmlFor={`exactLocation-${sourcePage}`}
+          className="block text-sm font-semibold text-slate-800"
+        >
+          Exact Location Pin / Maps Link (Optional)
+        </label>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Tap below to attach your current GPS Google Maps pin so our technician
+          can locate your home easily (also included in WhatsApp enquiries).
+        </p>
+
+        <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
+          <input
+            id={`exactLocation-${sourcePage}`}
+            type="text"
+            placeholder="Optional: Tap Get Exact Location or paste Maps link"
+            aria-invalid={Boolean(errors.exactLocationUrl)}
+            className={`block w-full min-w-0 flex-1 rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 ${
+              errors.exactLocationUrl
+                ? "border-red-500 bg-red-50/40"
+                : "border-slate-300 bg-white focus:border-[#1D4ED8]"
+            }`}
+            {...register("exactLocationUrl")}
+          />
+          <button
+            type="button"
+            onClick={handleDetectLocation}
+            disabled={isLocating}
+            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-[#EFF6FF] px-4 py-2.5 text-sm font-semibold text-[#1E40AF] transition-colors hover:bg-blue-100 disabled:opacity-60 sm:w-auto cursor-pointer"
+          >
+            {isLocating ? (
+              <>
+                <Loader2
+                  className="h-4 w-4 animate-spin shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Detecting...</span>
+              </>
+            ) : (
+              <>
+                <LocateFixed className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Get Exact Location</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {errors.exactLocationUrl ? (
+          <p className="mt-1.5 text-xs font-medium text-red-600">
+            {errors.exactLocationUrl.message}
+          </p>
+        ) : null}
+
+        {locationFeedback ? (
+          <p
+            className={`mt-1.5 text-xs font-medium ${
+              locationFeedback.type === "success"
+                ? "text-emerald-700"
+                : "text-slate-600"
+            }`}
+          >
+            {locationFeedback.text}
+          </p>
+        ) : null}
+
+        {liveFormValues.exactLocationUrl &&
+        /^https?:\/\/.+/.test(liveFormValues.exactLocationUrl) ? (
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+            <a
+              href={liveFormValues.exactLocationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-[#1E40AF] hover:underline"
+            >
+              <span>Preview Location on Google Maps</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setValue("exactLocationUrl", "", { shouldValidate: true });
+                setLocationFeedback(null);
+              }}
+              className="font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer"
+            >
+              Clear Location
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {/* Additional Details */}
@@ -543,25 +779,56 @@ export function BookingForm({
         ) : null}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-6 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#9A3412] disabled:opacity-65 cursor-pointer"
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-              <span>Sending Request...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Request Service Visit</span>
-            </>
-          )}
-        </button>
-        <p className="text-xs text-slate-500">
+      <div className="mt-6 space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#C2410C] px-6 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#9A3412] disabled:opacity-65 sm:w-auto cursor-pointer"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                <span>Sending Request...</span>
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Request Service Visit</span>
+              </>
+            )}
+          </button>
+
+          <a
+            href={getWhatsAppHref(
+              buildWhatsAppSummaryText({
+                customerName: liveFormValues.customerName,
+                phoneNumber: liveFormValues.phoneNumber,
+                appliance: liveFormValues.appliance || defaultAppliance,
+                problem: liveFormValues.problem,
+                area: liveFormValues.area || initialArea,
+                preferredDate: liveFormValues.preferredDate,
+                exactLocationUrl: liveFormValues.exactLocationUrl,
+                additionalDetails: liveFormValues.additionalDetails,
+              })
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversionEvent("whatsapp_click", {
+                event_category: "lead",
+                appliance: liveFormValues.appliance || defaultAppliance,
+                location: liveFormValues.area || initialArea,
+                source: `${sourcePage}_form_whatsapp`,
+              })
+            }
+            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#15803D] px-5 py-3 text-sm sm:text-base font-bold text-white shadow-sm transition-colors hover:bg-[#166534] sm:w-auto"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Send via WhatsApp</span>
+          </a>
+        </div>
+        <p className="text-xs leading-relaxed text-slate-500">
           Booking confirmation is provided once our coordinator contacts you.
         </p>
       </div>

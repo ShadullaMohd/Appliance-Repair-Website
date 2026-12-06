@@ -10,12 +10,17 @@ import {
   HYDERABAD_ZONES,
   getConfirmedLocalities,
 } from "@/lib/locations";
+import { getAreaHubByZone } from "@/lib/area-hubs";
 
 interface ServiceAreasProps {
   compact?: boolean;
+  serviceSlug?: string;
 }
 
-export function ServiceAreas({ compact = false }: ServiceAreasProps) {
+export function ServiceAreas({
+  compact = false,
+  serviceSlug,
+}: ServiceAreasProps) {
   const localities = getConfirmedLocalities();
   const hasServiceAreaPlaceholder = isPlaceholderValue(
     BUSINESS_CONFIG.serviceAreasLabel
@@ -47,28 +52,63 @@ export function ServiceAreas({ compact = false }: ServiceAreasProps) {
               (item) => item.zone === zone
             );
             if (zoneLocalities.length === 0) return null;
+            const zoneHub = getAreaHubByZone(zone);
             return (
               <div
                 key={zone}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
-                <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-[#1D4ED8]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-base font-bold text-[#0F2A4A]">{zone}</h3>
+                <div>
+                  <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <MapPin
+                      className="h-4 w-4 shrink-0 text-[#1D4ED8]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-base font-bold text-[#0F2A4A]">
+                      {zoneHub ? (
+                        <Link
+                          href={`/service-areas/${zoneHub.slug}`}
+                          className="hover:text-[#1D4ED8] transition-colors"
+                        >
+                          {zone}
+                        </Link>
+                      ) : (
+                        zone
+                      )}
+                    </h3>
+                  </div>
+                  <ul className="mt-3.5 flex flex-wrap gap-2">
+                    {zoneLocalities.map((loc) => {
+                      const targetHref = serviceSlug
+                        ? `/${serviceSlug}?area=${loc.slug}`
+                        : zoneHub
+                          ? `/service-areas/${zoneHub.slug}`
+                          : `/contact-us?area=${loc.slug}#book-repair`;
+                      return (
+                        <li key={loc.slug}>
+                          <Link
+                            href={targetHref}
+                            className="inline-block rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-xs sm:text-sm font-medium text-[#1E40AF] transition-colors hover:bg-blue-100 hover:text-[#0F2A4A]"
+                          >
+                            {loc.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-                <ul className="mt-3.5 flex flex-wrap gap-2">
-                  {zoneLocalities.map((loc) => (
-                    <li
-                      key={loc.slug}
-                      className="rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-xs sm:text-sm font-medium text-[#1E40AF]"
+
+                {zoneHub ? (
+                  <div className="mt-4 border-t border-slate-100 pt-3">
+                    <Link
+                      href={`/service-areas/${zoneHub.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E40AF] hover:underline underline-offset-4"
                     >
-                      {loc.name}
-                    </li>
-                  ))}
-                </ul>
+                      <span>Explore {zoneHub.shortName}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             );
           })}

@@ -16,6 +16,7 @@ export function MobileActionBar() {
   const hasInlineBookingForm =
     pathname === "/" ||
     pathname === "/contact-us" ||
+    pathname.startsWith("/service-areas/") ||
     APPLIANCE_NAV_LINKS.some((item) => item.href === pathname);
 
   const bookHref = hasInlineBookingForm
@@ -28,7 +29,7 @@ export function MobileActionBar() {
       aria-label="Quick Contact Actions"
       className="fixed bottom-0 inset-x-0 z-50 md:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-2.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(15,42,74,0.12)]"
     >
-      <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
+      <div className="mx-auto grid max-w-md grid-cols-3 gap-1.5 sm:gap-2">
         <a
           href={getPhoneHref()}
           onClick={() =>
@@ -38,10 +39,10 @@ export function MobileActionBar() {
             })
           }
           aria-label={`Call ${BUSINESS_CONFIG.phone}`}
-          className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#0F2A4A] px-2 py-2 text-xs font-bold text-white shadow-sm active:scale-[0.99]"
+          className="flex min-h-[46px] min-w-0 items-center justify-center gap-1 rounded-xl bg-[#0F2A4A] px-1.5 py-2 text-[11px] sm:text-xs font-bold text-white shadow-sm active:scale-[0.99]"
         >
-          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Call Now</span>
+          <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">Call Now</span>
         </a>
 
         <a
@@ -55,18 +56,18 @@ export function MobileActionBar() {
             })
           }
           aria-label="Enquire on WhatsApp"
-          className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#15803D] px-2 py-2 text-xs font-bold text-white shadow-sm active:scale-[0.99]"
+          className="flex min-h-[46px] min-w-0 items-center justify-center gap-1 rounded-xl bg-[#15803D] px-1.5 py-2 text-[11px] sm:text-xs font-bold text-white shadow-sm active:scale-[0.99]"
         >
-          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>WhatsApp</span>
+          <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">WhatsApp</span>
         </a>
 
         <Link
           href={bookHref}
-          className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#C2410C] px-2 py-2 text-xs font-bold text-white shadow-sm active:scale-[0.99]"
+          className="flex min-h-[46px] min-w-0 items-center justify-center gap-1 rounded-xl bg-[#C2410C] px-1.5 py-2 text-[11px] sm:text-xs font-bold text-white shadow-sm active:scale-[0.99]"
         >
-          <CalendarCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Book Service</span>
+          <CalendarCheck2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">Book Service</span>
         </Link>
       </div>
     </div>

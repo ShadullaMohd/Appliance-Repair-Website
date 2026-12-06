@@ -110,6 +110,19 @@ export const bookingFormSchema = z.object({
     .max(600, "Additional details must be 600 characters or fewer.")
     .optional()
     .default(""),
+  exactLocationUrl: z
+    .string()
+    .trim()
+    .max(300, "Location link must be 300 characters or fewer.")
+    .refine(
+      (val) =>
+        !val ||
+        /^https?:\/\/.+/.test(val) ||
+        /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(val),
+      "Enter a valid Google Maps URL or coordinates, or leave blank."
+    )
+    .optional()
+    .default(""),
   // Spam protection fields
   companyWebsite: z.string().max(0).optional().default(""),
   formLoadedAt: z.number().optional(),
