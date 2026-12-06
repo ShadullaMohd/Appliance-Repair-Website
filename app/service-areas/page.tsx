@@ -11,13 +11,19 @@ import {
   getConfirmedLocalities,
   hasCustomActiveAreaFilter,
 } from "@/lib/locations";
-import { buildPageMetadata, getSiteTitleSuffix } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildLocalitiesItemListSchema,
+  buildWebPageSchema,
+} from "@/lib/schema";
+
+const PAGE_DESCRIPTION =
+  "Check Hyderabad localities covered for doorstep washing machine, refrigerator, AC, and microwave oven repair including Kukatpally, Kondapur, Madhapur, Secunderabad, and LB Nagar.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Hyderabad Appliance Repair Service Areas | ${getSiteTitleSuffix()}`,
-  description:
-    "Check Hyderabad localities covered for doorstep washing machine, refrigerator, AC, and microwave oven repair including Kukatpally, Kondapur, Madhapur, Secunderabad, and LB Nagar.",
+  title: "Hyderabad Appliance Repair Service Areas",
+  description: PAGE_DESCRIPTION,
   path: "/service-areas",
   keywords: [
     "Appliance repair near me Hyderabad",
@@ -38,6 +44,15 @@ export default function ServiceAreasPage() {
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={buildWebPageSchema({
+          pageType: "CollectionPage",
+          path: "/service-areas",
+          name: "Appliance Repair Service Areas in Hyderabad",
+          description: PAGE_DESCRIPTION,
+        })}
+      />
+      <JsonLd data={buildLocalitiesItemListSchema(confirmedLocalities)} />
 
       <section className="bg-white border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">

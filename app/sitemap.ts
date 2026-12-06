@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: generatedAt,
       changeFrequency: "weekly",
       priority: 1,
+      images: [`${baseUrl}/images/hero-appliance-repair.jpg`],
     },
     {
       url: `${baseUrl}/about-us`,
@@ -50,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: generatedAt,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [`${baseUrl}${service.image}`],
     })
   );
 
@@ -58,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(post.updatedAt),
     changeFrequency: "monthly",
     priority: 0.7,
+    images: [`${baseUrl}${post.featuredImage}`],
   }));
 
   return [...staticRoutes, ...serviceRoutes, ...blogRoutes];

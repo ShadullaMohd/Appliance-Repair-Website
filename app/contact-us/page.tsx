@@ -12,12 +12,14 @@ import {
   getPhoneHref,
   getWhatsAppHref,
 } from "@/lib/constants";
-import { buildPageMetadata, getSiteTitleSuffix } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/schema";
+
+const PAGE_DESCRIPTION = `Contact ${BUSINESS_CONFIG.name} in Hyderabad for washing machine, refrigerator, AC, or microwave oven repair enquiries. Call, WhatsApp, or book online.`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Contact Us & Book Appliance Repair | ${getSiteTitleSuffix()}`,
-  description: `Contact ${BUSINESS_CONFIG.name} in Hyderabad for washing machine, refrigerator, AC, or microwave oven repair enquiries. Call, WhatsApp, or book online.`,
+  title: "Contact Us & Book Appliance Repair in Hyderabad",
+  description: PAGE_DESCRIPTION,
   path: "/contact-us",
   keywords: [
     "Contact appliance repair Hyderabad",
@@ -38,6 +40,14 @@ export default function ContactUsPage() {
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={buildWebPageSchema({
+          pageType: "ContactPage",
+          path: "/contact-us",
+          name: "Contact Us for Appliance Repair in Hyderabad",
+          description: PAGE_DESCRIPTION,
+        })}
+      />
       <PageVisitTracker
         eventName="contact_page_visit"
         pagePath="/contact-us"

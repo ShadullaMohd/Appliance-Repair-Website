@@ -25,6 +25,12 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   gtmId: process.env.NEXT_PUBLIC_GTM_ID,
+  geoLat: process.env.NEXT_PUBLIC_GEO_LAT,
+  geoLng: process.env.NEXT_PUBLIC_GEO_LNG,
+  sameAsUrls: (process.env.NEXT_PUBLIC_SAME_AS_URLS || "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.startsWith("https://") || entry.startsWith("http://")),
 };
 
 export const DEFAULT_WHATSAPP_MESSAGE =

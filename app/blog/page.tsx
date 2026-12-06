@@ -5,13 +5,19 @@ import { BlogListClient } from "@/components/blog/BlogListClient";
 import { CallButton } from "@/components/common/CallButton";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 import { BLOG_POSTS } from "@/lib/blog";
-import { buildPageMetadata, getSiteTitleSuffix } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBlogItemListSchema,
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+} from "@/lib/schema";
+
+const PAGE_DESCRIPTION =
+  "Practical home appliance troubleshooting guides for Hyderabad households—covering washing machine care, refrigerator cooling tips, AC servicing, and microwave safety.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Home Appliance Care & Troubleshooting Blog | ${getSiteTitleSuffix()}`,
-  description:
-    "Practical home appliance troubleshooting guides for Hyderabad households—covering washing machine care, refrigerator cooling tips, AC servicing, and microwave safety.",
+  title: "Home Appliance Care & Troubleshooting Blog",
+  description: PAGE_DESCRIPTION,
   path: "/blog",
   keywords: [
     "Appliance repair guides Hyderabad",
@@ -30,6 +36,15 @@ export default function BlogIndexPage() {
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={buildWebPageSchema({
+          pageType: "CollectionPage",
+          path: "/blog",
+          name: "Appliance Repair & Maintenance Guides",
+          description: PAGE_DESCRIPTION,
+        })}
+      />
+      <JsonLd data={buildBlogItemListSchema(BLOG_POSTS)} />
 
       <section className="bg-white border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">

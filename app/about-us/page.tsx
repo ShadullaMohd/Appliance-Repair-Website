@@ -14,12 +14,14 @@ import { CallButton } from "@/components/common/CallButton";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 import { ActionLinkButton } from "@/components/common/Button";
 import { APPLIANCE_NAV_LINKS, BUSINESS_CONFIG } from "@/lib/constants";
-import { buildPageMetadata, getSiteTitleSuffix } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/schema";
+
+const PAGE_DESCRIPTION = `Learn about ${BUSINESS_CONFIG.name}, our home appliance repair approach in Hyderabad, service values, and residential coverage areas.`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `About Us | ${getSiteTitleSuffix()}`,
-  description: `Learn about ${BUSINESS_CONFIG.name}, our home appliance repair approach in Hyderabad, service values, and residential coverage areas.`,
+  title: "About Us & Service Commitment in Hyderabad",
+  description: PAGE_DESCRIPTION,
   path: "/about-us",
   keywords: [
     "About home appliance repair Hyderabad",
@@ -37,6 +39,14 @@ export default function AboutUsPage() {
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={buildWebPageSchema({
+          pageType: "AboutPage",
+          path: "/about-us",
+          name: `About ${BUSINESS_CONFIG.name}`,
+          description: PAGE_DESCRIPTION,
+        })}
+      />
 
       {/* Header & Introduction */}
       <section className="bg-white border-b border-slate-200">

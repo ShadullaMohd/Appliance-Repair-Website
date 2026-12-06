@@ -23,6 +23,9 @@ export interface BusinessConfig {
   googleSiteVerification?: string;
   gaMeasurementId?: string;
   gtmId?: string;
+  geoLat?: string;
+  geoLng?: string;
+  sameAsUrls?: string[];
 }
 
 export interface ServiceProblemItem {

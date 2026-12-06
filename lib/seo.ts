@@ -1,6 +1,19 @@
 import type { Metadata } from "next";
 import { BUSINESS_CONFIG, isPlaceholderValue } from "@/lib/constants";
 
+interface ImageDimensions {
+  width: number;
+  height: number;
+}
+
+const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
+  "/images/hero-appliance-repair.jpg": { width: 1376, height: 768 },
+  "/images/washing-machine-repair.jpg": { width: 1200, height: 896 },
+  "/images/refrigerator-repair.jpg": { width: 1200, height: 896 },
+  "/images/ac-repair.jpg": { width: 1200, height: 896 },
+  "/images/microwave-repair.jpg": { width: 1200, height: 896 },
+};
+
 interface BuildPageMetadataInput {
   title: string;
   description: string;
@@ -10,6 +23,7 @@ interface BuildPageMetadataInput {
   ogType?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  useAbsoluteTitle?: boolean;
 }
 
 export function getSiteTitleSuffix(): string {
@@ -34,14 +48,19 @@ export function buildPageMetadata({
   ogType = "website",
   publishedTime,
   modifiedTime,
+  useAbsoluteTitle = false,
 }: BuildPageMetadataInput): Metadata {
   const canonicalUrl = buildCanonicalUrl(path);
   const fullImageUrl = ogImage.startsWith("http")
     ? ogImage
     : `${BUSINESS_CONFIG.siteUrl}${ogImage}`;
+  const dimensions = IMAGE_DIMENSIONS[ogImage] ?? { width: 1200, height: 896 };
+  const socialTitle = useAbsoluteTitle
+    ? title
+    : `${title} | ${getSiteTitleSuffix()}`;
 
   return {
-    title,
+    title: useAbsoluteTitle ? { absolute: title } : title,
     description,
     keywords,
     alternates: {
@@ -59,7 +78,7 @@ export function buildPageMetadata({
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: canonicalUrl,
       siteName: getSiteTitleSuffix(),
@@ -70,15 +89,15 @@ export function buildPageMetadata({
       images: [
         {
           url: fullImageUrl,
-          width: 1200,
-          height: 675,
-          alt: title,
+          width: dimensions.width,
+          height: dimensions.height,
+          alt: socialTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [fullImageUrl],
     },

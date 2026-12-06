@@ -5,7 +5,13 @@ import {
 } from "@/lib/constants";
 import { getConfirmedLocalities } from "@/lib/locations";
 import { buildCanonicalUrl } from "@/lib/seo";
-import type { BlogPost, FAQItem, RepairServiceData } from "@/types";
+import type {
+  BlogPost,
+  FAQItem,
+  RepairProcessStep,
+  RepairServiceData,
+  ServiceLocality,
+} from "@/types";
 
 export interface BreadcrumbItem {
   name: string;
@@ -20,6 +26,9 @@ export function buildBaseSiteSchema() {
   const businessName = BUSINESS_CONFIG.name;
   const siteUrl = BUSINESS_CONFIG.siteUrl;
   const confirmedAreas = getConfirmedLocalities();
+  const validSameAs = (BUSINESS_CONFIG.sameAsUrls || []).filter((url) =>
+    isValidHttpUrl(url)
+  );
 
   const localBusiness: Record<string, unknown> = {
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
@@ -27,6 +36,7 @@ export function buildBaseSiteSchema() {
     name: businessName,
     url: `${siteUrl}/`,
     image: `${siteUrl}/images/hero-appliance-repair.jpg`,
+    currenciesAccepted: "INR",
     description:
       "Independent residential home appliance repair service in Hyderabad for washing machines, refrigerators, air conditioners, and microwave ovens.",
     areaServed: confirmedAreas.map((locality) => ({
@@ -64,6 +74,25 @@ export function buildBaseSiteSchema() {
     localBusiness.hasMap = BUSINESS_CONFIG.googleMapsUrl;
   }
 
+  const parsedLat = Number(BUSINESS_CONFIG.geoLat);
+  const parsedLng = Number(BUSINESS_CONFIG.geoLng);
+  if (
+    BUSINESS_CONFIG.geoLat &&
+    BUSINESS_CONFIG.geoLng &&
+    Number.isFinite(parsedLat) &&
+    Number.isFinite(parsedLng)
+  ) {
+    localBusiness.geo = {
+      "@type": "GeoCoordinates",
+      latitude: parsedLat,
+      longitude: parsedLng,
+    };
+  }
+
+  if (validSameAs.length > 0) {
+    localBusiness.sameAs = validSameAs;
+  }
+
   const organization: Record<string, unknown> = {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
@@ -74,6 +103,10 @@ export function buildBaseSiteSchema() {
       url: `${siteUrl}/icons/brand-mark.svg`,
     },
   };
+
+  if (validSameAs.length > 0) {
+    organization.sameAs = validSameAs;
+  }
 
   if (!isPlaceholderValue(BUSINESS_CONFIG.phone)) {
     organization.contactPoint = {
@@ -117,6 +150,37 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+export function buildWebPageSchema({
+  pageType,
+  path,
+  name,
+  description,
+}: {
+  pageType: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  path: string;
+  name: string;
+  description: string;
+}) {
+  const siteUrl = BUSINESS_CONFIG.siteUrl;
+  const pageUrl = buildCanonicalUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": pageType,
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${siteUrl}/#localbusiness`,
+    },
+  };
+}
+
 export function buildServiceSchema(service: RepairServiceData) {
   const siteUrl = BUSINESS_CONFIG.siteUrl;
   const serviceUrl = buildCanonicalUrl(`/${service.slug}`);
@@ -150,6 +214,59 @@ export function buildServiceSchema(service: RepairServiceData) {
         },
       })),
     },
+  };
+}
+
+export function buildHowToProcessSchema({
+  name,
+  description,
+  steps,
+}: {
+  name: string;
+  description: string;
+  steps: RepairProcessStep[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((step) => ({
+      "@type": "HowToStep",
+      position: step.stepNumber,
+      name: step.title,
+      text: step.description,
+    })),
+  };
+}
+
+export function buildLocalitiesItemListSchema(localities: ServiceLocality[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Hyderabad Home Appliance Repair Service Areas",
+    numberOfItems: localities.length,
+    itemListElement: localities.map((loc, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${loc.name}, Hyderabad`,
+      description: `${loc.zone} — near ${loc.nearbyLandmarks}`,
+    })),
+  };
+}
+
+export function buildBlogItemListSchema(posts: BlogPost[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Hyderabad Appliance Troubleshooting & Maintenance Guides",
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: buildCanonicalUrl(`/blog/${post.slug}`),
+      name: post.title,
+    })),
   };
 }
 
