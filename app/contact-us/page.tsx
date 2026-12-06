@@ -15,7 +15,7 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/schema";
 
-const PAGE_DESCRIPTION = `Contact ${BUSINESS_CONFIG.name} in Hyderabad for washing machine, refrigerator, AC, or microwave oven repair enquiries. Call, WhatsApp, or book online.`;
+const PAGE_DESCRIPTION = `Contact ${BUSINESS_CONFIG.name} in Hyderabad for washing machine, geyser, AC, or microwave oven repair enquiries around Charminar and within 20 km. Call, WhatsApp, or book online.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us & Book Appliance Repair in Hyderabad",

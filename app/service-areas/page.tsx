@@ -19,16 +19,16 @@ import {
 } from "@/lib/schema";
 
 const PAGE_DESCRIPTION =
-  "Check Hyderabad localities covered for doorstep washing machine, refrigerator, AC, and microwave oven repair including Kukatpally, Kondapur, Madhapur, Secunderabad, and LB Nagar.";
+  "Check Hyderabad localities within 20 km of Charminar covered for doorstep washing machine, geyser, AC, and microwave oven repair including Old City, Attapur, Mehdipatnam, Malakpet, Santosh Nagar, Koti, and Amberpet.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Hyderabad Appliance Repair Service Areas",
+  title: "Hyderabad Service Areas Around Charminar",
   description: PAGE_DESCRIPTION,
   path: "/service-areas",
   keywords: [
-    "Appliance repair near me Hyderabad",
-    "Washing machine repair Kukatpally Kondapur Madhapur",
-    "AC repair Gachibowli Miyapur Secunderabad",
+    "Appliance repair near Charminar Hyderabad",
+    "Washing machine repair Attapur Mehdipatnam Malakpet",
+    "AC and geyser repair Santosh Nagar Koti Amberpet",
   ],
 });
 
@@ -65,9 +65,9 @@ export default function ServiceAreasPage() {
             Appliance Repair Service Areas in Hyderabad
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            Browse residential neighborhoods across Hyderabad where our team
-            handles doorstep inspection requests for washing machines,
-            refrigerators, air conditioners, and microwave ovens.
+            Browse residential neighborhoods within 20 km around Charminar in
+            Hyderabad where our team handles doorstep inspection requests for
+            washing machines, geysers, air conditioners, and microwave ovens.
           </p>
 
           <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-blue-200 bg-[#F0F7FF] p-4 text-sm text-slate-700 max-w-3xl">

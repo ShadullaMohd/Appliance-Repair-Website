@@ -22,9 +22,10 @@ export function Hero() {
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
-              Looking for reliable washing machine, refrigerator, AC or
-              microwave oven repair in Hyderabad? Contact our team to enquire
-              about professional home appliance repair services.
+              Looking for reliable washing machine, geyser, AC or microwave oven
+              repair in Hyderabad? Contact {BUSINESS_CONFIG.name} for doorstep
+              appliance repair across Charminar and surrounding localities
+              within 20 km.
             </p>
 
             {/* Primary & Secondary Conversion CTAs */}
@@ -80,7 +81,7 @@ export function Hero() {
                   aria-hidden="true"
                 />
                 <span>
-                  Covers Washers, Fridges, Split/Window ACs &amp; Microwaves
+                  Covers Washers, Geysers, Split/Window ACs &amp; Microwaves
                 </span>
               </div>
               <div className="flex items-start gap-2.5 text-sm text-slate-700">

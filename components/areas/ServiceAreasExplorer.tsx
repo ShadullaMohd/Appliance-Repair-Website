@@ -50,7 +50,7 @@ export function ServiceAreasExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search locality (e.g. Kukatpally, Kondapur, Uppal)"
+              placeholder="Search locality (e.g. Charminar, Attapur, Mehdipatnam, Malakpet)"
               className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8]"
             />
           </div>

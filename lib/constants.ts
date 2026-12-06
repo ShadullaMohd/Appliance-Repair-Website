@@ -8,17 +8,18 @@ import type {
 } from "@/types";
 
 export const BUSINESS_CONFIG: BusinessConfig = {
-  name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "[BUSINESS_NAME]",
-  phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "[PHONE_NUMBER]",
+  name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "AS Appliance Repair",
+  phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+91 88867 86774",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "[WHATSAPP_NUMBER]",
-  email: process.env.NEXT_PUBLIC_EMAIL || "[EMAIL]",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91 88867 86774",
+  email: process.env.NEXT_PUBLIC_EMAIL || "shaikasif4080@gmail.com",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "[BUSINESS_ADDRESS]",
   googleMapsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "[GOOGLE_MAPS_URL]",
   workingHours: process.env.NEXT_PUBLIC_WORKING_HOURS || "[WORKING_HOURS]",
   serviceAreasLabel:
-    process.env.NEXT_PUBLIC_SERVICE_AREAS || "[SERVICE_AREAS]",
+    process.env.NEXT_PUBLIC_SERVICE_AREAS ||
+    "Charminar & within 20 km across Hyderabad",
   siteUrl: (
     process.env.NEXT_PUBLIC_SITE_URL || "https://example.com"
   ).replace(/\/+$/, ""),
@@ -30,7 +31,9 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   sameAsUrls: (process.env.NEXT_PUBLIC_SAME_AS_URLS || "")
     .split(",")
     .map((entry) => entry.trim())
-    .filter((entry) => entry.startsWith("https://") || entry.startsWith("http://")),
+    .filter(
+      (entry) => entry.startsWith("https://") || entry.startsWith("http://")
+    ),
 };
 
 export const DEFAULT_WHATSAPP_MESSAGE =
@@ -62,7 +65,10 @@ export function getWhatsAppHref(
   if (isPlaceholderValue(trimmed)) {
     return `https://wa.me/[WHATSAPP_NUMBER]?text=${encodedMessage}`;
   }
-  const digitsOnly = trimmed.replace(/\D/g, "");
+  let digitsOnly = trimmed.replace(/\D/g, "");
+  if (digitsOnly.length === 10 && /^[6-9]/.test(digitsOnly)) {
+    digitsOnly = `91${digitsOnly}`;
+  }
   return `https://wa.me/${digitsOnly}?text=${encodedMessage}`;
 }
 
@@ -125,10 +131,10 @@ export const APPLIANCE_NAV_LINKS: {
     shortDesc: "Front load, top load & semi-automatic diagnostics",
   },
   {
-    label: "Refrigerator Repair",
-    href: "/refrigerator-repair-hyderabad",
-    key: "refrigerator",
-    shortDesc: "Single door, double door & side-by-side cooling care",
+    label: "Geyser Repair",
+    href: "/geyser-repair-hyderabad",
+    key: "geyser",
+    shortDesc: "Storage, instant & gas water heater servicing",
   },
   {
     label: "AC Repair & Service",
@@ -175,7 +181,7 @@ export const WHY_CHOOSE_US_POINTS = [
   {
     title: "Doorstep Home Inspection",
     description:
-      "Convenient on-site inspection across configured Hyderabad residential neighbourhoods and gated apartment communities.",
+      "Convenient on-site inspection across Charminar, Old City, and residential localities within 20 km around Charminar in Hyderabad.",
     icon: "home" as const,
   },
   {
@@ -193,7 +199,7 @@ export const WHY_CHOOSE_US_POINTS = [
   {
     title: "Four Essential Home Appliances",
     description:
-      "Dedicated troubleshooting and servicing support for washing machines, refrigerators, air conditioners, and microwave ovens.",
+      "Dedicated troubleshooting and servicing support for washing machines, water geysers, air conditioners, and microwave ovens.",
     icon: "wrench" as const,
   },
   {
@@ -205,7 +211,7 @@ export const WHY_CHOOSE_US_POINTS = [
   {
     title: "Safety-First Troubleshooting",
     description:
-      "Careful checks on electrical connections, water inlets, refrigerant pressure, and door interlocks during every visit.",
+      "Careful checks on electrical connections, thermostats, water inlets, refrigerant pressure, and door interlocks during every visit.",
     icon: "check" as const,
   },
 ];
@@ -222,13 +228,13 @@ export const HOMEPAGE_COMMON_PROBLEMS = [
     ],
   },
   {
-    appliance: "Refrigerator / Fridge",
-    href: "/refrigerator-repair-hyderabad",
+    appliance: "Geyser / Water Heater",
+    href: "/geyser-repair-hyderabad",
     problems: [
-      "Freezer cold while fresh-food section stays warm",
-      "Excessive frost buildup blocking air vents",
-      "Water pooling inside or beneath the fridge",
-      "Continuous compressor running or unusual humming",
+      "Water not heating or taking unusually long to warm up",
+      "Water dripping from the bottom tank body or safety valve",
+      "MCB or power switch tripping when the geyser turns on",
+      "Faulty thermostat cut-off causing lukewarm or scalding water",
     ],
   },
   {
@@ -257,22 +263,22 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
   {
     question: "Which home appliances do you repair in Hyderabad?",
     answer:
-      "We focus on four core household appliances: washing machines (front-load, top-load, semi-automatic), refrigerators (single-door, double-door, side-by-side), air conditioners (split and window units), and microwave ovens (solo, grill, and convection).",
+      "AS Appliance Repair focuses on four core household appliances: washing machines (front-load, top-load, semi-automatic), geysers and water heaters (electric storage, instant, and gas models), air conditioners (split and window units), and microwave ovens (solo, grill, and convection).",
+  },
+  {
+    question: "Which Hyderabad areas do you serve around Charminar?",
+    answer:
+      "We cover localities within approximately 20 km around Charminar, including Old City, Falaknuma, Uppuguda, Aliabad, Bahadurpura, Chandrayangutta, Balapur, Tukkuguda, Santosh Nagar, Hasan Nagar, Attapur, Mehdipatnam, Begum Bazaar, Koti, Kachiguda, Malakpet, and Amberpet.",
   },
   {
     question: "How do I book an appliance repair visit?",
     answer:
-      "You can submit the online service booking form on this website, click Call Now to speak directly, or tap the WhatsApp button to send a pre-filled enquiry. Your request is confirmed once our coordinator verifies availability for your Hyderabad locality.",
-  },
-  {
-    question: "Do technicians visit apartments and independent houses across Hyderabad?",
-    answer:
-      "Yes, doorstep service enquiries are accepted across configured Hyderabad areas including western IT corridor localities, northern suburbs, central neighborhoods, and eastern/southern residential zones. You can review the Service Areas page or message us to confirm your specific street or community.",
+      "You can submit the online service booking form on this website, click Call Now (+91 88867 86774) to speak directly, or tap the WhatsApp button to send a pre-filled enquiry. Your request is confirmed once our coordinator verifies availability for your locality.",
   },
   {
     question: "Are you an authorized service center for a specific appliance brand?",
     answer:
-      "No. We operate as an independent home appliance repair service provider in Hyderabad and do not claim manufacturer authorization unless explicitly verified.",
+      "No. AS Appliance Repair operates as an independent home appliance repair service provider in Hyderabad and does not claim manufacturer authorization unless explicitly verified.",
   },
   {
     question: "Do I get an explanation before repair work begins?",
@@ -282,7 +288,7 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
   {
     question: "What details are helpful to share when enquiring on WhatsApp or phone?",
     answer:
-      "Sharing the appliance type (e.g., front-load washing machine or 1.5-ton split AC), the visible problem or error code displayed, and your Hyderabad locality helps our team prepare for the inspection efficiently.",
+      "Sharing the appliance type (e.g., front-load washer, 25L storage geyser, or 1.5-ton split AC), the visible problem or error code displayed, and your Hyderabad locality helps our team prepare for the inspection efficiently.",
   },
 ];
 

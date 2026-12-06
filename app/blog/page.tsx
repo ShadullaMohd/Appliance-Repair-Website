@@ -13,7 +13,7 @@ import {
 } from "@/lib/schema";
 
 const PAGE_DESCRIPTION =
-  "Practical home appliance troubleshooting guides for Hyderabad households—covering washing machine care, refrigerator cooling tips, AC servicing, and microwave safety.";
+  "Practical home appliance troubleshooting guides for Hyderabad households—covering washing machine care, geyser heating safety, AC servicing, and microwave maintenance.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home Appliance Care & Troubleshooting Blog",
@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "Appliance repair guides Hyderabad",
     "Washing machine troubleshooting tips",
-    "Why fridge not cooling guide",
+    "Why geyser not heating guide",
     "AC servicing schedule Hyderabad",
   ],
 });
@@ -57,9 +57,9 @@ export default function BlogIndexPage() {
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg">
             Practical, easy-to-follow articles covering common washing machine,
-            refrigerator, air conditioner, and microwave oven issues in
-            Hyderabad homes—helping you decide what is safe to check yourself
-            and when to call a technician.
+            geyser, air conditioner, and microwave oven issues in Hyderabad
+            homes—helping you decide what is safe to check yourself and when to
+            call a technician.
           </p>
         </div>
       </section>

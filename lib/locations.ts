@@ -1,131 +1,118 @@
 import type { HyderabadZone, ServiceLocality } from "@/types";
 
 /**
- * Configure which Hyderabad localities the business actively serves.
+ * Service localities within ~20 km around Charminar, Hyderabad.
  * Set NEXT_PUBLIC_ACTIVE_AREAS as a comma-separated list of slugs or names
- * to restrict active localities, or update the `confirmed` flags directly below
- * once service coverage is verified with the business owner.
+ * to restrict active localities if needed.
  */
 const DEFAULT_HYDERABAD_LOCALITIES: Omit<ServiceLocality, "confirmed">[] = [
   {
-    name: "Kukatpally",
-    slug: "kukatpally",
-    zone: "North & Northwest",
-    nearbyLandmarks: "KPHB Colony, JNTU, Moosapet & Forum Sujana area",
+    name: "Charminar",
+    slug: "charminar",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Laad Bazaar, Gulzar Houz, Moti Galli & Charminar Road",
   },
   {
-    name: "Miyapur",
-    slug: "miyapur",
-    zone: "North & Northwest",
-    nearbyLandmarks: "Miyapur X Roads, Bollaram Road & Metro Station vicinity",
+    name: "Old City",
+    slug: "old-city",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Shah Ali Banda, Patthergatti, Shalibanda & Chowmahalla",
   },
   {
-    name: "Nizampet",
-    slug: "nizampet",
-    zone: "North & Northwest",
-    nearbyLandmarks: "Nizampet Road, Pragathi Nagar & Vasanth Nagar",
+    name: "Falaknuma",
+    slug: "falaknuma",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Falaknuma Road, Jahanuma, Engine Bowli & Railway Station",
   },
   {
-    name: "Bachupally",
-    slug: "bachupally",
-    zone: "North & Northwest",
-    nearbyLandmarks: "Mallampet Road, Bowrampet & nearby gated apartments",
+    name: "Uppuguda",
+    slug: "uppuguda",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Lal Darwaza, Chatrinaka, Gowlipura & Kandikal Gate",
   },
   {
-    name: "Kompally",
-    slug: "kompally",
-    zone: "North & Northwest",
-    nearbyLandmarks: "Suchitra Junction, Gundlapochampally & Dulapally Road",
+    name: "Aliabad",
+    slug: "aliabad",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Aliabad X Roads, Syed Ali Chabutra & Hari Bowli",
   },
   {
-    name: "Madhapur",
-    slug: "madhapur",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "Ayyappa Society, Kavuri Hills & Image Hospital Road",
+    name: "Bahadurpura",
+    slug: "bahadurpura",
+    zone: "Charminar & Old City",
+    nearbyLandmarks: "Zoo Park Road, Kishan Bagh, Tadban & Kalapather",
   },
   {
-    name: "Kondapur",
-    slug: "kondapur",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "Botanical Garden Road, Kothaguda & Hafeezpet",
+    name: "Chandrayangutta",
+    slug: "chandrayangutta",
+    zone: "South Hyderabad",
+    nearbyLandmarks: "Chandrayangutta X Roads, Barkas, Riyasat Nagar & Bandlaguda",
   },
   {
-    name: "Gachibowli",
-    slug: "gachibowli",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "Financial District Road, Telecom Nagar & Nanakramguda",
+    name: "Balapur",
+    slug: "balapur",
+    zone: "South Hyderabad",
+    nearbyLandmarks: "Balapur X Roads, Shaheen Nagar, Mallapur & Nadergul Road",
   },
   {
-    name: "Hitech City",
-    slug: "hitech-city",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "Cyber Towers, Shilparamam & Raidurgam residential blocks",
+    name: "Tukkuguda",
+    slug: "tukkuguda",
+    zone: "South Hyderabad",
+    nearbyLandmarks: "Srisailam Highway, ORR Exit 14, Fab City & Mankhal",
   },
   {
-    name: "Manikonda",
-    slug: "manikonda",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "Puppalaguda, Alkapoor Township & Shaikpet",
-  },
-  {
-    name: "Ameerpet",
-    slug: "ameerpet",
-    zone: "Central Hyderabad",
-    nearbyLandmarks: "Punjagutta, Balkampet & Dharam Karam Road",
-  },
-  {
-    name: "SR Nagar",
-    slug: "sr-nagar",
-    zone: "Central Hyderabad",
-    nearbyLandmarks: "Sanjeeva Reddy Nagar, ESI Hospital & Vengal Rao Nagar",
-  },
-  {
-    name: "Begumpet",
-    slug: "begumpet",
-    zone: "Central Hyderabad",
-    nearbyLandmarks: "Prakash Nagar, Greenlands & Chikoti Gardens",
-  },
-  {
-    name: "Secunderabad",
-    slug: "secunderabad",
-    zone: "Central Hyderabad",
-    nearbyLandmarks: "Marredpally, Trimulgherry, Karkhana & Tarnaka",
-  },
-  {
-    name: "Mehdipatnam",
-    slug: "mehdipatnam",
-    zone: "Central Hyderabad",
-    nearbyLandmarks: "Humayun Nagar, Rethibowli & Masab Tank",
-  },
-  {
-    name: "Tolichowki",
-    slug: "tolichowki",
-    zone: "West & IT Corridor",
-    nearbyLandmarks: "7 Tombs Road, Paramount Colony & Hakimpet",
+    name: "Santosh Nagar",
+    slug: "santosh-nagar",
+    zone: "South Hyderabad",
+    nearbyLandmarks: "IS Sadan, Kanchanbagh, Owaisi Hospital & Saidabad",
   },
   {
     name: "Attapur",
     slug: "attapur",
-    zone: "East & South Hyderabad",
-    nearbyLandmarks: "Rambagh, Pillar No. 143 corridor & Rajendranagar",
+    zone: "Southwest & Attapur",
+    nearbyLandmarks: "PVNR Expressway Pillar 143, Rambagh & Upperpally",
   },
   {
-    name: "LB Nagar",
-    slug: "lb-nagar",
-    zone: "East & South Hyderabad",
-    nearbyLandmarks: "Hastinapuram, Vanasthalipuram & Nagole Road",
+    name: "Hasan Nagar",
+    slug: "hasan-nagar",
+    zone: "Southwest & Attapur",
+    nearbyLandmarks: "Shivarampally, Suleman Nagar & Inner Ring Road South",
   },
   {
-    name: "Dilsukhnagar",
-    slug: "dilsukhnagar",
-    zone: "East & South Hyderabad",
-    nearbyLandmarks: "Chaitanyapuri, Kothapet & Malakpet",
+    name: "Mehdipatnam",
+    slug: "mehdipatnam",
+    zone: "Southwest & Attapur",
+    nearbyLandmarks: "Rethibowli, Humayun Nagar, Gudimalkapur & Asif Nagar",
   },
   {
-    name: "Uppal",
-    slug: "uppal",
-    zone: "East & South Hyderabad",
-    nearbyLandmarks: "Habsiguda, Boduppal & Ramanthapur",
+    name: "Begum Bazaar",
+    slug: "begum-bazaar",
+    zone: "Central & East Hyderabad",
+    nearbyLandmarks: "Feelkhana, Afzal Gunj, Goshamahal & Mozamjahi Market",
+  },
+  {
+    name: "Koti",
+    slug: "koti",
+    zone: "Central & East Hyderabad",
+    nearbyLandmarks: "Sultan Bazaar, Bank Street, Abids & King Koti",
+  },
+  {
+    name: "Kachiguda",
+    slug: "kachiguda",
+    zone: "Central & East Hyderabad",
+    nearbyLandmarks: "Kachiguda Station Road, Barkatpura & Narayanguda",
+  },
+  {
+    name: "Malakpet",
+    slug: "malakpet",
+    zone: "Central & East Hyderabad",
+    nearbyLandmarks: "Chaderghat, Moosarambagh, Gaddiannaram & Saleem Nagar",
+  },
+  {
+    name: "Amberpet",
+    slug: "amberpet",
+    zone: "Central & East Hyderabad",
+    nearbyLandmarks: "Tilak Nagar, Golnaka, Ali Cafe Crossroads & DD Colony",
   },
 ];
 
@@ -157,10 +144,10 @@ export function getConfirmedLocalities(): ServiceLocality[] {
 }
 
 export const HYDERABAD_ZONES: HyderabadZone[] = [
-  "West & IT Corridor",
-  "North & Northwest",
-  "Central Hyderabad",
-  "East & South Hyderabad",
+  "Charminar & Old City",
+  "South Hyderabad",
+  "Southwest & Attapur",
+  "Central & East Hyderabad",
 ];
 
 export function hasCustomActiveAreaFilter(): boolean {

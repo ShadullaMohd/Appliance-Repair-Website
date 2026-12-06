@@ -14,7 +14,7 @@ SEO-first Next.js App Router website for a residential home appliance repair bus
 
 - `/` — Homepage (services overview, repair process, common problems, Hyderabad zones, FAQs, booking form)
 - `/washing-machine-repair-hyderabad` — Washing machine repair service page
-- `/refrigerator-repair-hyderabad` — Refrigerator / fridge repair service page
+- `/geyser-repair-hyderabad` — Geyser / water heater repair service page
 - `/ac-repair-hyderabad` — Split & window AC repair service page
 - `/microwave-oven-repair-hyderabad` — Microwave oven repair service page
 - `/about-us` — Independent service overview & values

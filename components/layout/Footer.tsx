@@ -38,8 +38,9 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
               Doorstep repair and maintenance enquiries for washing machines,
-              refrigerators, split &amp; window air conditioners, and microwave
-              ovens across Hyderabad residential localities.
+              water geysers, split &amp; window air conditioners, and microwave
+              ovens across Charminar and surrounding Hyderabad localities within
+              20 km.
             </p>
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
               Independent home appliance service provider. We do not claim

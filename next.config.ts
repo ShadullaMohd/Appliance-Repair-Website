@@ -26,13 +26,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/refrigerator-repair",
-        destination: "/refrigerator-repair-hyderabad",
+        source: "/geyser-repair",
+        destination: "/geyser-repair-hyderabad",
         permanent: true,
       },
       {
-        source: "/fridge-repair-hyderabad",
-        destination: "/refrigerator-repair-hyderabad",
+        source: "/water-heater-repair-hyderabad",
+        destination: "/geyser-repair-hyderabad",
         permanent: true,
       },
       {

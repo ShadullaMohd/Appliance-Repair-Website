@@ -24,13 +24,13 @@ export const metadata: Metadata = buildPageMetadata({
   title: `Home Appliance Repair Services in Hyderabad | ${getSiteTitleSuffix()}`,
   useAbsoluteTitle: true,
   description:
-    "Looking for reliable washing machine, refrigerator, AC or microwave oven repair in Hyderabad? Contact our team to book doorstep home appliance inspection and repair.",
+    "Looking for reliable washing machine, geyser, AC or microwave oven repair in Hyderabad? Contact AS Appliance Repair for doorstep service around Charminar and within 20 km.",
   path: "/",
   keywords: [
     "Home appliance repair Hyderabad",
-    "Appliance repair services in Hyderabad",
+    "Appliance repair Charminar",
     "Washing machine repair Hyderabad",
-    "Refrigerator repair Hyderabad",
+    "Geyser repair Hyderabad",
     "AC repair service in Hyderabad",
     "Microwave oven repair in Hyderabad",
     "Home appliance technician near me",

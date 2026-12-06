@@ -75,71 +75,71 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedServiceSlugs: ["washing-machine-repair-hyderabad"],
   },
   {
-    slug: "why-is-your-refrigerator-not-cooling",
-    title: "Why Is Your Refrigerator Not Cooling?",
-    seoTitle: "Why Is Your Refrigerator Not Cooling? 6 Common Causes Explained",
+    slug: "why-is-your-geyser-not-heating-water",
+    title: "Why Is Your Geyser Not Heating Water?",
+    seoTitle: "Why Is Your Geyser Not Heating Water? 6 Common Causes Explained",
     seoDescription:
-      "Fridge lights turn on but compartments feel warm? Explore the top reasons refrigerators lose cooling in Hyderabad kitchens and what checks to do safely.",
-    category: "Refrigerator",
+      "Geyser power light glows but water stays cold? Learn why electric storage, instant, and gas geysers fail to heat in Hyderabad homes and safe checks before calling.",
+    category: "Geyser",
     publishedAt: "2026-04-02",
     updatedAt: "2026-10-20",
     readingTime: "6 min read",
     authorName: EDITORIAL_AUTHOR,
-    authorRole: "Cooling Systems Desk",
-    featuredImage: "/images/refrigerator-repair.jpg",
+    authorRole: "Water Heater Service Desk",
+    featuredImage: "/images/geyser-repair.jpg",
     featuredImageAlt:
-      "Technician testing refrigerator interior airflow vents with a digital thermometer",
+      "Technician testing geyser thermostat and electrical connections with a multimeter",
     excerpt:
-      "Understand why your fridge interior lights stay on while food goes warm—from clogged air vents and defrost faults to relay and refrigerant issues.",
+      "Understand why your geyser indicator lights up without warming water—from tripped thermal cut-outs and hard-water element scaling to thermostat faults.",
     intro:
-      "Opening the fridge only to feel room-temperature air—while the interior LED shines brightly—is a stressful discovery. Fortunately, understanding how single-door and double-door cooling differs makes diagnosing the cause much simpler.",
+      "Turning on the bathroom geyser only to get ice-cold water—even when the power indicator shines—is a common frustration. Knowing how thermostats, reset safety cut-outs, and copper heating elements behave helps you troubleshoot safely.",
     sections: [
       {
-        heading: "1. Blocked Air Vents or Overpacked Shelves",
+        heading: "1. Tripped Thermal Cut-Out or Failed Heating Element",
         paragraphs: [
-          "Double-door frost-free fridges rely on unobstructed air circulation from the freezer down into the fresh-food shelf section. Placing wide vessels flush against rear vents chokes cold airflow immediately.",
+          "Every electric storage geyser includes both an automatic thermostat and a secondary manual safety thermal cut-out. If hard-water scale coats the heating coil, the coil overheats inside and trips the cut-out—or eventually burns out.",
         ],
         bullets: [
-          "Keep at least 2 to 3 inches of clearance around rear cooling ducts.",
-          "Ensure the temperature dial or digital setting was not bumped to minimum or Vacation mode.",
+          "Avoid repeatedly forcing a tripped power switch back on if the MCB also drops.",
+          "Thick mineral crust from borewell water insulates copper elements and cuts lifespan noticeably.",
         ],
       },
       {
-        heading: "2. Defrost System Failure in Double-Door Fridges",
+        heading: "2. Faulty Capillary Thermostat Calibration",
         paragraphs: [
-          "If your freezer freezes ice cubes properly while the bottom compartment feels warm, ice has likely accumulated behind the back freezer panel, sealing off the fan duct.",
+          "When the thermostat senses water temperature incorrectly, it either switches off after barely warming the tank or fails to disconnect on time, risking boiling hot steam from the outlet.",
         ],
         bullets: [
-          "Faulty defrost heaters, bi-metal thermostats, or thermal fuses allow frost to grow invisibly behind the cover.",
-          "Never use knives or screwdrivers to chip freezer ice—puncturing hidden refrigerant tubing causes costly gas leaks.",
+          "Consistent lukewarm water often indicates an ageing thermostat probe or heavy tank sediment.",
+          "Always switch off the geyser wall MCB before inspecting external wiring or power plugs.",
         ],
       },
       {
-        heading: "3. Dirty Condenser Coils or Clicking Start Relay",
+        heading: "3. Gas Geyser Ignition & Water Pressure Issues",
         paragraphs: [
-          "In dusty apartment kitchens or warm utility corners, rear or underside condenser coils trap grease and dust, preventing heat from escaping. Meanwhile, a weak start relay makes the compressor click repeatedly every few minutes.",
+          "Instant gas geysers rely on sufficient cold-water pressure to lift an internal rubber diaphragm and trigger battery-powered sparks before opening the gas solenoid.",
         ],
         subSections: [
           {
-            heading: "When Refrigerant Leakage Is Suspected",
-            body: "If the compressor runs nonstop without chilling the coils and the side walls remain ambient, refrigerant loss may be occurring through a microscopic pinhole. A technician should perform nitrogen leak testing before recharging gas.",
+            heading: "Quick Check Before Booking",
+            body: "On gas geysers, check whether fresh 1.5V D-cell batteries are installed and confirm the cold inlet tap is fully open before scheduling technician diagnostics.",
           },
         ],
       },
     ],
     faqs: [
       {
-        question: "Why are the side walls of my refrigerator hot?",
+        question: "Why does my geyser indicator turn on without heating water?",
         answer:
-          "Modern refrigerators route condenser tubing inside the outer side cabinet to release heat absorbed from inside the fridge. Warm sides are normal, though excessively hot panels combined with poor inside cooling warrant condenser cleaning and airflow inspection.",
+          "In many storage geysers, the neon power bulb wires directly to the incoming switch or thermal cut-out before the heating coil. If the copper element burns out or the thermostat opens, the indicator still glows while water stays cold.",
       },
       {
-        question: "Does a refrigerator need periodic gas refilling like maintenance?",
+        question: "Why do geysers need periodic descaling in Hyderabad?",
         answer:
-          "No. A refrigerator operates on a sealed refrigerant loop. It only loses gas if there is a physical leak that must be repaired first.",
+          "Hard municipal and borewell water leaves chalky mineral scale across the heating element and tank bottom, slowing heating and causing premature element failure.",
       },
     ],
-    relatedServiceSlugs: ["refrigerator-repair-hyderabad"],
+    relatedServiceSlugs: ["geyser-repair-hyderabad"],
   },
   {
     slug: "when-should-you-service-your-ac",
@@ -168,7 +168,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         bullets: [
           "Primary deep service in February or early March before daily summer usage starts.",
-          "Optional second clean after monsoon or nearby construction seasons in high-dust corridors like Kondapur, Madhapur, or Miyapur.",
+          "Optional second clean after monsoon or nearby construction seasons in dusty areas like Charminar, Attapur, Malakpet, or Mehdipatnam.",
         ],
       },
       {
@@ -319,59 +319,59 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedServiceSlugs: ["washing-machine-repair-hyderabad"],
   },
   {
-    slug: "signs-your-refrigerator-needs-professional-repair",
-    title: "Signs Your Refrigerator Needs Professional Repair",
-    seoTitle: "7 Signs Your Refrigerator Needs Professional Repair | Hyderabad",
+    slug: "signs-your-geyser-needs-professional-repair",
+    title: "Signs Your Geyser Needs Professional Repair",
+    seoTitle: "7 Signs Your Geyser Needs Professional Repair | Hyderabad",
     seoDescription:
-      "Spot early warning signs of fridge trouble—condensation droplets, abnormal compressor noise, spoiled milk, or continuous running—before food spoils.",
-    category: "Refrigerator",
+      "Spot early warning signs of geyser trouble—MCB tripping, dripping bottom covers, rusty hot water, or loud popping—before leaks or electrical faults worsen.",
+    category: "Geyser",
     publishedAt: "2026-06-14",
     updatedAt: "2026-10-08",
     readingTime: "5 min read",
     authorName: EDITORIAL_AUTHOR,
-    authorRole: "Cooling Systems Desk",
-    featuredImage: "/images/refrigerator-repair.jpg",
+    authorRole: "Water Heater Service Desk",
+    featuredImage: "/images/geyser-repair.jpg",
     featuredImageAlt:
-      "Technician using digital probe inside double-door refrigerator compartment",
+      "Technician testing thermostat and wiring underneath wall-mounted bathroom water geyser",
     excerpt:
-      "Recognize subtle indicators that your fridge is working overtime or losing cooling efficiency so you can schedule timely service.",
+      "Recognize subtle electrical and plumbing warning signs on electric and gas water heaters so you can arrange safe servicing early.",
     intro:
-      "Refrigerators rarely fail without warning. Paying attention to subtle changes in sound, moisture, and cooling consistency lets you book an inspection before an entire week of groceries spoils.",
+      "Because bathroom geysers handle both electricity and pressurized hot water overhead, ignoring small leaks or unusual breaker trips creates serious safety risks. Catching symptoms early keeps repairs simple and safe.",
     sections: [
       {
         heading: "Warning Signs You Should Not Ignore",
         paragraphs: [
-          "If any of these symptoms continue for more than a few hours after checking power and door closure, arrange a diagnostic check:",
+          "Switch off the geyser MCB and schedule a technician inspection if you observe any of these symptoms:",
         ],
         bullets: [
-          "Milk sours noticeably earlier than its expiry date or feels barely chilled.",
-          "Condensation droplets collect along door edges or across shelves.",
-          "The compressor runs uninterrupted for hours without cycling off.",
-          "Distinct clicking sounds repeat every 3 to 5 minutes from the rear.",
-          "Water pools beneath the crisper drawer or onto the kitchen floor.",
-          "Heavy frost coats the rear interior wall of a supposedly frost-free freezer.",
+          "Bathroom MCB or ELCB snaps off seconds after turning on the geyser switch.",
+          "Water drips continuously from the lower service cover or around the top pipes.",
+          "Hissing, bubbling, or knocking noises inside the tank during heating.",
+          "Rust-colored water or reduced pressure coming exclusively from the hot tap.",
+          "Burning plastic smell near the wall power socket or geyser bottom plate.",
+          "Water becomes scalding hot with steam escaping from taps.",
         ],
       },
       {
-        heading: "Quick Home Checks Before Calling",
+        heading: "Immediate Safety Steps at Home",
         paragraphs: [
-          "Before booking a technician, confirm that food containers are not holding the door ajar by half an inch, verify the thermostat was not bumped during cleaning, and check whether rear ventilation clearance is completely blocked against a wall.",
+          "Whenever leaking water or electrical tripping occurs, switch off the dedicated geyser MCB at the distribution box first, close the cold-water inlet valve below the heater, and avoid touching wet wall surfaces around the plug point.",
         ],
       },
     ],
     faqs: [
       {
-        question: "How cold should the fresh-food compartment of a home fridge stay?",
+        question: "Why does my geyser make a crackling or boiling noise when heating?",
         answer:
-          "Most domestic refrigerators maintain fresh-food shelves comfortably between 2°C and 5°C, with the freezer around -18°C.",
+          "Crackling or knocking sounds usually happen when thick hard-water scale coats the heating element, trapping pockets of superheated steam beneath the crust. Descaling cleans this buildup before the element burns out.",
       },
       {
-        question: "Can worn door rubber gaskets cause cooling loss?",
+        question: "Is a small drip from the pressure-release safety valve normal?",
         answer:
-          "Yes. Torn or hardened gaskets allow humid warm kitchen air inside continuously, forcing longer compressor runs and causing frost buildup.",
+          "An occasional droplet during peak heating can indicate thermal expansion, whereas continuous dripping means the non-return safety valve (NRV) seat is worn or inlet pressure is excessive and should be checked.",
       },
     ],
-    relatedServiceSlugs: ["refrigerator-repair-hyderabad"],
+    relatedServiceSlugs: ["geyser-repair-hyderabad"],
   },
   {
     slug: "ac-cooling-problems-during-hyderabad-summers",
@@ -462,15 +462,15 @@ export const BLOG_POSTS: BlogPost[] = [
           "Whether dealing with a washing machine drain pump or a split AC capacitor, you deserve a plain-language explanation of which part failed, why it happened, and what repair options exist before work begins.",
         ],
         bullets: [
-          "Be cautious of anyone insisting on immediate AC or fridge 'gas refilling' without inspecting for leaks first.",
-          "Ask to verify whether basic issues like clogged filters, loose plugs, or tripped switches were ruled out.",
+          "Be cautious of anyone insisting on immediate AC 'gas refilling' without inspecting flare joints and coils for leaks first.",
+          "Ask to verify whether basic issues like clogged filters, tripped thermal cut-outs, or loose plugs were ruled out.",
           "Check upfront if an independent service provider clarifies that they are independent rather than misrepresenting brand authorization.",
         ],
       },
       {
         heading: "3. Prioritize Safety and Post-Repair Verification",
         paragraphs: [
-          "After repairs are finished, a reliable technician tests a full functional check—verifying spin balance and drain flow on washing machines, compressor amperage on ACs, door interlock safety on microwaves, and gasket tightness on refrigerators.",
+          "After repairs are finished, a reliable technician tests a full functional check—verifying spin balance and drain flow on washing machines, thermostat cut-off and leak tightness on geysers, compressor amperage on ACs, and door interlock safety on microwaves.",
         ],
       },
     ],
@@ -483,12 +483,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "What information should I keep ready before calling a technician?",
         answer:
-          "Keep the appliance category (e.g., front-load washer, frost-free fridge, split AC), approximate age, exact symptom or error code, and your Hyderabad area name handy.",
+          "Keep the appliance category (e.g., front-load washer, 25L storage geyser, split AC, or convection microwave), approximate age, exact symptom or error code, and your Hyderabad area name handy.",
       },
     ],
     relatedServiceSlugs: [
       "washing-machine-repair-hyderabad",
-      "refrigerator-repair-hyderabad",
+      "geyser-repair-hyderabad",
       "ac-repair-hyderabad",
       "microwave-oven-repair-hyderabad",
     ],

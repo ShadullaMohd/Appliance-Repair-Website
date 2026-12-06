@@ -13,7 +13,7 @@ interface BlogListClientProps {
 const CATEGORIES: Array<"All" | BlogPost["category"]> = [
   "All",
   "Washing Machine",
-  "Refrigerator",
+  "Geyser",
   "Air Conditioner",
   "Microwave Oven",
   "Maintenance Guide",

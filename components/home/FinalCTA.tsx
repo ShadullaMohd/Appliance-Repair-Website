@@ -14,7 +14,7 @@ interface FinalCTAProps {
 
 export function FinalCTA({
   heading = "Book a Home Appliance Repair Inspection in Hyderabad",
-  subheading = "Need help with a washing machine, refrigerator, AC, or microwave oven? Call directly, send a WhatsApp message, or submit your repair enquiry below.",
+  subheading = "Need help with a washing machine, geyser, AC, or microwave oven? Call directly, send a WhatsApp message, or submit your repair enquiry below.",
   defaultAppliance = "Washing Machine",
   sourcePage = "homepage",
 }: FinalCTAProps) {

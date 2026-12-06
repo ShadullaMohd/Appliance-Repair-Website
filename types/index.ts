@@ -1,12 +1,12 @@
 export type ApplianceTypeKey =
   | "washing-machine"
-  | "refrigerator"
+  | "geyser"
   | "ac"
   | "microwave";
 
 export type ServiceSlug =
   | "washing-machine-repair-hyderabad"
-  | "refrigerator-repair-hyderabad"
+  | "geyser-repair-hyderabad"
   | "ac-repair-hyderabad"
   | "microwave-oven-repair-hyderabad";
 
@@ -80,10 +80,10 @@ export interface RepairServiceData {
 }
 
 export type HyderabadZone =
-  | "West & IT Corridor"
-  | "North & Northwest"
-  | "Central Hyderabad"
-  | "East & South Hyderabad";
+  | "Charminar & Old City"
+  | "South Hyderabad"
+  | "Central & East Hyderabad"
+  | "Southwest & Attapur";
 
 export interface ServiceLocality {
   name: string;
@@ -120,7 +120,7 @@ export interface BlogPost {
   seoDescription: string;
   category:
     | "Washing Machine"
-    | "Refrigerator"
+    | "Geyser"
     | "Air Conditioner"
     | "Microwave Oven"
     | "Maintenance Guide";

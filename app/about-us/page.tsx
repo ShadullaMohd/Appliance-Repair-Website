@@ -69,9 +69,10 @@ export default function AboutUsPage() {
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-700">
                 We concentrate specifically on four essential household
-                appliances—washing machines, refrigerators, split and window air
-                conditioners, and microwave ovens—so customers can get focused
-                doorstep troubleshooting rather than vague call-center handoffs.
+                appliances—washing machines, water geysers, split and window air
+                conditioners, and microwave ovens—so customers around Charminar
+                and across South and Central Hyderabad can get focused doorstep
+                troubleshooting rather than vague call-center handoffs.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -180,8 +181,8 @@ export default function AboutUsPage() {
                     aria-hidden="true"
                   />
                   <span>
-                    Focused troubleshooting across washing machines,
-                    refrigerators, air conditioners, and microwave ovens.
+                    Focused troubleshooting across washing machines, water
+                    geysers, air conditioners, and microwave ovens.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">

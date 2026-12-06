@@ -4,7 +4,7 @@ import { ServicePageLayout } from "@/components/services/ServicePageLayout";
 import { buildPageMetadata } from "@/lib/seo";
 import { getServiceBySlug } from "@/lib/services";
 
-const SLUG = "refrigerator-repair-hyderabad";
+const SLUG = "geyser-repair-hyderabad";
 const service = getServiceBySlug(SLUG);
 
 export const metadata: Metadata = service
@@ -17,7 +17,7 @@ export const metadata: Metadata = service
     })
   : {};
 
-export default function RefrigeratorRepairPage() {
+export default function GeyserRepairPage() {
   if (!service) notFound();
   return <ServicePageLayout service={service} />;
 }

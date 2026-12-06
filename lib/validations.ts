@@ -13,7 +13,7 @@ export function normalizeIndianPhone(input: string): string {
 
 export const APPLIANCE_OPTIONS = [
   "Washing Machine",
-  "Refrigerator / Fridge",
+  "Geyser / Water Heater",
   "Air Conditioner (AC)",
   "Microwave Oven",
 ] as const;
@@ -32,15 +32,15 @@ export const PROBLEMS_BY_APPLIANCE: Record<
     "Washing machine installation / maintenance",
     "Other washing machine issue",
   ],
-  "Refrigerator / Fridge": [
-    "Fridge not cooling (lights turn on)",
-    "Freezer cold but lower compartment warm",
-    "Suspected gas leakage or weak cooling",
-    "Compressor not starting or clicking",
-    "Excessive ice or frost buildup",
-    "Water leaking inside or under fridge",
-    "Door rubber gasket not sealing",
-    "Other refrigerator issue",
+  "Geyser / Water Heater": [
+    "Geyser not heating water",
+    "Water leaking from tank or safety valve",
+    "Geyser tripping MCB or power switch",
+    "Thermostat cut-off issue / overheating",
+    "Low hot-water pressure or pipe blockage",
+    "Heating element scaling / descaling service",
+    "New geyser installation or uninstallation",
+    "Other geyser issue",
   ],
   "Air Conditioner (AC)": [
     "AC blowing warm or weak air",

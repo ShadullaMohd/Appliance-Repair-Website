@@ -9,7 +9,7 @@ interface ImageDimensions {
 const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
   "/images/hero-appliance-repair.jpg": { width: 1376, height: 768 },
   "/images/washing-machine-repair.jpg": { width: 1200, height: 896 },
-  "/images/refrigerator-repair.jpg": { width: 1200, height: 896 },
+  "/images/geyser-repair.jpg": { width: 1200, height: 896 },
   "/images/ac-repair.jpg": { width: 1200, height: 896 },
   "/images/microwave-repair.jpg": { width: 1200, height: 896 },
 };

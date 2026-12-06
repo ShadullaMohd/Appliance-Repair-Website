@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: appName,
     short_name: "Appliance Repair",
     description:
-      "Home appliance repair services in Hyderabad for washing machines, refrigerators, air conditioners, and microwave ovens.",
+      "Home appliance repair services in Hyderabad for washing machines, water geysers, air conditioners, and microwave ovens.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

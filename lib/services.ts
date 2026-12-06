@@ -42,7 +42,7 @@ export const REPAIR_SERVICES: RepairServiceData[] = [
     localContextHeading:
       "Why Hyderabad Water Conditions Affect Washing Machines",
     localContextBody:
-      "Many residential complexes across Kukatpally, Kondapur, Miyapur, and LB Nagar rely on mixed municipal and borewell water supplies. Higher mineral hardness gradually deposits scale inside inlet solenoid filters, heating elements, and drain pumps—leading to slow fill errors, unpleasant drum odour, and premature valve sticking if left uncleaned.",
+      "Many residential homes and apartments across Charminar, Old City, Attapur, Mehdipatnam, Malakpet, and Santosh Nagar rely on mixed municipal and borewell water supplies. Higher mineral hardness gradually deposits scale inside inlet solenoid filters, heating elements, and drain pumps—leading to slow fill errors, unpleasant drum odour, and premature valve sticking if left uncleaned.",
     supportedTypesHeading: "Types of Washing Machines We Service",
     supportedTypes: [
       {
@@ -172,173 +172,175 @@ export const REPAIR_SERVICES: RepairServiceData[] = [
     ],
   },
   {
-    key: "refrigerator",
-    slug: "refrigerator-repair-hyderabad",
-    navLabel: "Refrigerator Repair",
-    shortTitle: "Refrigerator / Fridge Repair",
+    key: "geyser",
+    slug: "geyser-repair-hyderabad",
+    navLabel: "Geyser Repair",
+    shortTitle: "Geyser / Water Heater Repair",
     cardDescription:
-      "Single-door, double-door, and side-by-side fridge repair in Hyderabad for cooling failure, gas leaks, compressor faults, thermostat issues, and maintenance.",
-    h1: "Refrigerator & Fridge Repair Services in Hyderabad",
+      "Electric storage, instant, and gas geyser repair in Hyderabad for no heating, MCB tripping, thermostat faults, water leakage, descaling, and installation.",
+    h1: "Geyser & Water Heater Repair Services in Hyderabad",
     heroSubtitle:
-      "Prompt doorstep fridge troubleshooting for single-door, double-door frost-free, and side-by-side refrigerators across Hyderabad homes.",
+      "Safe doorstep troubleshooting for electric storage, instant, and gas geysers across Charminar and surrounding Hyderabad localities within 20 km.",
     seoTitle:
-      "Refrigerator Repair in Hyderabad | Fridge Service Near You",
+      "Geyser Repair in Hyderabad | Water Heater Service Near You",
     seoDescription:
-      "Fridge not cooling in Hyderabad? Book reliable refrigerator repair for single door, double door & side-by-side fridges—gas leakage, compressor & cooling faults.",
+      "Geyser not heating or tripping MCB in Hyderabad? Book doorstep repair for storage, instant & gas water heaters—element, thermostat, leak & descaling service.",
     targetKeywords: [
-      "Refrigerator repair Hyderabad",
-      "Fridge repair Hyderabad",
-      "Refrigerator repair near me",
-      "Fridge technician near me",
-      "Double door refrigerator repair",
-      "Single door fridge repair",
-      "Side by side refrigerator repair",
-      "Refrigerator cooling problem repair",
-      "Fridge not cooling repair",
-      "Refrigerator gas leakage repair",
-      "Refrigerator compressor repair",
-      "Fridge maintenance service",
+      "Geyser repair Hyderabad",
+      "Water heater repair Hyderabad",
+      "Geyser service Hyderabad",
+      "Geyser repair near me",
+      "Electric geyser repair",
+      "Instant geyser repair",
+      "Storage geyser repair",
+      "Gas geyser repair",
+      "Geyser thermostat repair",
+      "Geyser heating element replacement",
+      "Geyser water leakage repair",
+      "Geyser installation and servicing",
     ],
-    image: "/images/refrigerator-repair.jpg",
+    image: "/images/geyser-repair.jpg",
     imageAlt:
-      "Refrigerator repair technician checking cooling vents inside a brushed-steel double-door fridge using a digital probe thermometer",
+      "Technician testing the thermostat and electrical connections of a wall-mounted storage water geyser in a bright residential bathroom",
     overviewHeading:
-      "Dependable Doorstep Fridge Repair to Protect Your Groceries",
+      "Safe Doorstep Geyser & Water Heater Repair in Hyderabad",
     overviewParagraphs: [
-      "A malfunctioning refrigerator cannot wait—warm food compartments quickly lead to spoiled milk, vegetables, and essentials. We offer doorstep refrigerator repair in Hyderabad focused on diagnosing cooling, airflow, electrical, and sealed-system problems cleanly at home.",
-      "Whether your fridge light comes on without any cooling, your freezer builds a wall of frost while the lower compartment warms up, or the compressor keeps clicking without starting, our technician tests relays, thermistors, defrost heaters, evaporator fans, and refrigerant pressure systematically.",
-      "We explain the exact fault and share repair choices transparently before replacing components or refilling refrigerant.",
+      "Whether your morning hot water stops unexpectedly during monsoon or winter chills, or your bathroom MCB trips the moment you turn on the heater switch, faulty geysers require safe electrical and plumbing diagnostics.",
+      "AS Appliance Repair provides doorstep geyser repair across Charminar, Old City, Attapur, Mehdipatnam, Malakpet, and neighborhoods within 20 km. Our technicians check heating element continuity, thermostat calibration, thermal cut-out switches, pressure release valves, anode rods, and inlet piping before suggesting part replacements.",
+      "Alongside fault repairs, we handle tank descaling to remove borewell mineral buildup as well as secure wall mounting for new or relocated geysers.",
     ],
     localContextHeading:
-      "Managing Hyderabad Summer Heat & Voltage Fluctuations on Fridges",
+      "Why Hard Water Scaling Affects Geysers in Hyderabad Homes",
     localContextBody:
-      "During peak Telangana summers when kitchen temperatures climb above 35°C, refrigerator compressors run longer duty cycles. Dust-coated rear condenser coils and momentary power surges in apartment blocks often overstress start relays, inverter boards, and compressor windings—making timely cooling inspections essential.",
-    supportedTypesHeading: "Types of Refrigerators Supported",
+      "Borewell and hard municipal water across South and Central Hyderabad quickly deposits calcium and magnesium crust on copper heating elements and inside hot-water outlets. Thick scale insulates the heating coil, forcing it to overheat, trip the thermal cut-out, and draw higher electricity until descaled or replaced.",
+    supportedTypesHeading: "Types of Geysers & Water Heaters Supported",
     supportedTypes: [
       {
-        name: "Single Door Direct-Cool Refrigerators",
+        name: "Electric Storage Geysers (10L–25L+)",
         description:
-          "Troubleshooting for thermostat dials, defrost push-buttons, freezer evaporator plates, start relays, and door rubber gaskets.",
+          "Complete inspection of wall-mounted vertical and horizontal tank heaters—heating elements, capillary thermostats, thermal cut-outs, and anode rods.",
         highlights: [
-          "Thermostat calibration & overload protector checks",
-          "Damaged freezer coil leak inspection",
-          "Door magnetic gasket sealing repair",
+          "Heating coil continuity & earth-leakage testing",
+          "Thermostat & manual reset safety cut-out checks",
+          "Tank descaling & pressure-release valve service",
         ],
       },
       {
-        name: "Double Door Frost-Free Refrigerators",
+        name: "Instant Electric Water Heaters (1L–6L)",
         description:
-          "Detailed inspection of auto-defrost systems, bi-metal sensors, thermal fuses, air damper baffles, and circulation fans.",
+          "Diagnostics for compact kitchen and bathroom instant heaters experiencing power faults, weak flow, or thermal fuse tripping.",
         highlights: [
-          "Freezer cold / lower fridge warm airflow fixes",
-          "Defrost heater & timer / PCB board diagnostics",
-          "Blocked defrost drain line clearing",
+          "Compact element & bi-metal thermostat inspection",
+          "High-amperage power cord & socket heat checks",
+          "Inlet strainer & flow passage clearing",
         ],
       },
       {
-        name: "Side-by-Side & French Door Models",
+        name: "Gas Geysers (Instant LPG/PNG)",
         description:
-          "Multi-zone thermistor diagnostics, dual evaporator checks, inverter compressor testing, and dispenser tubing inspections.",
+          "Troubleshooting for battery ignition boxes, spark sensors, diaphragm water-flow switches, and burner nozzle cleaning.",
         highlights: [
-          "Multi-zone temperature sensor testing",
-          "Inverter PCB & damper motor troubleshooting",
-          "Condenser fan & dust-clogged coil cleaning",
+          "Auto-ignition sparker & solenoid valve testing",
+          "Water diaphragm & pressure flow valve servicing",
+          "Ventilation & gas-line connection safety check",
         ],
       },
       {
-        name: "Preventive Fridge Maintenance Checks",
+        name: "Geyser Descaling & Installation Service",
         description:
-          "Seasonal condenser cleaning, door seal alignment, and power/voltage safety inspections to keep cooling steady.",
+          "Preventive mineral-scale flushing, replacement of corroded flexible braided hoses, and sturdy bracket mounting for home moves.",
         highlights: [
-          "Rear/bottom condenser coil dust clearing",
-          "Door hinge leveling & gasket air-leak test",
-          "Drain tray hygiene & airflow check",
+          "Internal tank flush & magnesium anode check",
+          "Hot/cold braided pipe & NRV safety valve fitting",
+          "Wall anchor & electrical load verification",
         ],
       },
     ],
-    problemsHeading: "Common Refrigerator Faults We Repair",
+    problemsHeading: "Common Geyser Problems We Diagnose",
     commonProblems: [
       {
-        title: "Fridge Not Cooling Despite Power Light On",
-        symptom: "Interior bulb lights up, yet both compartments feel room temperature.",
+        title: "Geyser Power Light On But Water Remains Cold",
+        symptom: "Indicator glows normally, yet tap water stays completely unheated.",
         description:
-          "Frequently caused by a failed PTC start relay, tripped overload protector, defective inverter control board, or a seized compressor.",
+          "Typically caused by a burned-out copper heating element, tripped manual thermal cut-out, corroded internal wiring terminal, or defective thermostat.",
         recommendedAction:
-          "Check wall socket voltage and ensure the thermostat was not accidentally turned to zero before booking a technician visit.",
+          "Switch off the geyser MCB and request electrical continuity testing rather than resetting repeatedly.",
       },
       {
-        title: "Freezer Works Fine, Bottom Fridge Section Is Warm",
-        symptom: "Ice freezes normally on top, while milk and produce spoil below.",
+        title: "Geyser Tripping Bathroom MCB or ELCB",
+        symptom: "Circuit breaker snaps off immediately or minutes after switching on.",
         description:
-          "Classic symptom in double-door frost-free models when the defrost heater or bi-metal sensor fails, causing ice to block cold air ducts to the lower cabin.",
+          "Usually signals an earth-leakage fault inside a cracked heating element, moisture dripping onto bottom wire terminals, or melted terminal insulation.",
         recommendedAction:
-          "Avoid chipping ice with sharp knives—which can puncture refrigerant lines—and request a frost-free defrost system inspection.",
+          "Keep the power switch OFF immediately—an earth fault in wet bathrooms poses an electric shock hazard until inspected.",
       },
       {
-        title: "Suspected Refrigerant Gas Leakage",
-        symptom: "Compressor runs continuously with poor cooling and warm side panels.",
+        title: "Water Leaking from Tank Bottom or Valve",
+        symptom: "Steady dripping from the lower cover plate or pressure-relief pipe.",
         description:
-          "Slow micro-leaks in evaporator tubing, capillary joints, or damaged freezer plates gradually reduce cooling capacity.",
+          "Can stem from loose inlet/outlet flexible hoses, a degraded rubber flange gasket around the element plate, a faulty safety NRV, or internal tank corrosion.",
         recommendedAction:
-          "Proper repair requires locating and sealing the leak with nitrogen pressure testing and vacuuming before recharging refrigerant—never simple top-ups alone.",
+          "Shut the cold-water inlet angle valve and electrical supply before arranging gasket and tank inspection.",
       },
       {
-        title: "Water Pooling Inside or Under the Refrigerator",
-        symptom: "Water collects beneath crisper drawers or drips onto kitchen tiles.",
+        title: "Water Overheating or Too Lukewarm",
+        symptom: "Steam hisses from the hot tap or water barely warms before cutting off.",
         description:
-          "Caused by a clogged defrost drain tube behind the rear freezer panel or an overflowing evaporation tray near the compressor.",
+          "Occurs when the capillary thermostat fails to regulate temperature cleanly, or thick scale crust prematurely triggers the safety cut-out.",
         recommendedAction:
-          "Unplug safely before mopping excess water and arrange drain line flushing if it recurs.",
+          "Turn off power if boiling sounds occur and schedule thermostat calibration and descaling.",
       },
       {
-        title: "Compressor Clicking Every Few Minutes",
-        symptom: "Distinct click-hum-click cycle repeating at the back of the unit.",
+        title: "Slow Hot-Water Flow from Tap",
+        symptom: "Cold tap flows fast, while the hot water line barely trickles.",
         description:
-          "Indicates the compressor attempts to start against high pressure or faulty relay resistance and trips its thermal overload protector.",
+          "Mineral scale or rust flakes accumulate inside the outlet brass nipple, non-return safety valve (NRV), or clogged shower mixer cartridge.",
         recommendedAction:
-          "Switch off the fridge to protect the compressor motor and arrange prompt electrical relay and compressor testing.",
+          "Have a technician inspect the NRV and flush mineral blockages safely without forcing brittle pipes.",
       },
       {
-        title: "Loose Door Gasket & Moisture Condensation",
-        symptom: "Water droplets form around door frames and frost builds rapidly inside.",
+        title: "Gas Geyser Clicking Without Igniting",
+        symptom: "Spark sound continues or stops abruptly with cold water flowing.",
         description:
-          "Brittle, torn, or warped rubber door seals allow warm humid Hyderabad monsoon air to enter constantly.",
+          "Often caused by depleted ignition batteries, clogged pilot burner nozzles, weak water pressure failing to lift the diaphragm, or a faulty solenoid coil.",
         recommendedAction:
-          "Inspect the magnetic seal along all four edges; worn gaskets can be measured and replaced to restore cooling efficiency.",
+          "Verify fresh batteries and cylinder/gas flow first; if ignition still fails, book a gas geyser inspection.",
       },
     ],
     brandDisclaimer:
-      "Independent appliance repair provider servicing domestic refrigerators across brands. No manufacturer authorization is implied.",
+      "Independent appliance repair provider servicing domestic electric and gas water heaters across brands. No manufacturer authorization is implied.",
+    safetyNote:
+      "Important safety notice: Water heaters combine high-wattage electricity or gas with pressurized water. Switch off the wall MCB immediately if water leaks from the housing or the breaker trips.",
     faqs: [
       {
-        question: "Why is my double-door fridge cooling in the freezer but not at the bottom?",
+        question: "Why does my geyser trip the MCB right after switching it on?",
         answer:
-          "In frost-free double-door refrigerators, cold air flows from the freezer to the fresh-food section through a duct and fan. If the defrost heater, thermal fuse, sensor, or evaporator fan malfunctions, frost blocks that passage and leaves the lower shelves warm.",
+          "An instant MCB or ELCB trip generally happens when a heating element sheath cracks and leaks electrical current into the water, or when moisture reaches internal wire connectors. Do not keep turning the switch back on—have the heating element and wiring tested first.",
       },
       {
-        question: "Can refrigerator gas refilling be done at home?",
+        question: "Can a leaking geyser always be repaired?",
         answer:
-          "Yes, after locating and sealing any leak point, testing pressure integrity, and pulling a proper vacuum, refrigerant recharging is typically completed on-site with proper tools.",
+          "If water leaks from the inlet/outlet hoses, non-return safety valve, or the rubber flange gasket around the heating element, it can usually be repaired neatly. However, if the inner steel storage tank itself has rusted through and leaks from the shell seam, tank replacement is recommended for safety.",
       },
       {
-        question: "Should I unplug my fridge if the compressor makes a clicking noise?",
+        question: "How often should a storage geyser be descaled in Hyderabad?",
         answer:
-          "Yes. Repeated clicking indicates the thermal overload switch is tripping while attempting to start the compressor. Switching it off prevents further electrical heat stress until a technician checks the relay and compressor.",
+          "In areas using borewell or hard municipal water, inspecting and flushing mineral scale every 12 to 18 months helps keep heating faster, prevents premature coil burnout, and lowers electricity consumption.",
       },
       {
-        question: "Do you inspect single-door, double-door, and side-by-side fridges?",
+        question: "Do you repair both electric storage geysers and gas geysers?",
         answer:
-          "Yes, our team handles residential single-door, frost-free double-door, bottom-freezer, and side-by-side refrigerators across configured Hyderabad areas.",
+          "Yes. AS Appliance Repair services electric storage water heaters, compact instant geysers, and residential gas geysers across Charminar and surrounding Hyderabad localities within 20 km.",
       },
       {
-        question: "How can I keep my fridge running efficiently during Hyderabad summers?",
+        question: "Do you handle new geyser installation and old unit shifting?",
         answer:
-          "Leave a few inches of breathing clearance behind the fridge, avoid packing air vents tightly with containers, keep the rear/bottom condenser coils dust-free, and use a reliable voltage stabilizer if your locality experiences fluctuations.",
+          "Yes. Our technicians assist with uninstallation, sturdy wall mounting, braided hose and safety valve connections, and initial leak and heating checks.",
       },
     ],
     relatedBlogSlugs: [
-      "why-is-your-refrigerator-not-cooling",
-      "signs-your-refrigerator-needs-professional-repair",
+      "why-is-your-geyser-not-heating-water",
+      "signs-your-geyser-needs-professional-repair",
     ],
   },
   {
@@ -382,7 +384,7 @@ export const REPAIR_SERVICES: RepairServiceData[] = [
     localContextHeading:
       "Why Pre-Summer AC Servicing Matters in Hyderabad",
     localContextBody:
-      "Fine construction dust across fast-growing neighbourhoods like Gachibowli, Kondapur, Madhapur, and Kompally rapidly coats outdoor condenser fins and indoor blower blades. Dirty coils force compressors to draw higher current and fail to reject heat during 40°C+ weather—causing weak cooling, indoor coil icing, and unexpected breakdowns.",
+      "Fine road and construction dust across neighborhoods like Attapur, Mehdipatnam, Malakpet, Amberpet, and Chandrayangutta rapidly coats outdoor condenser fins and indoor blower blades. Dirty coils force compressors to draw higher current and fail to reject heat during 40°C+ weather—causing weak cooling, indoor coil icing, and unexpected breakdowns.",
     supportedTypesHeading: "AC Systems & Services We Cover",
     supportedTypes: [
       {

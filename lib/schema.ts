@@ -38,7 +38,7 @@ export function buildBaseSiteSchema() {
     image: `${siteUrl}/images/hero-appliance-repair.jpg`,
     currenciesAccepted: "INR",
     description:
-      "Independent residential home appliance repair service in Hyderabad for washing machines, refrigerators, air conditioners, and microwave ovens.",
+      "Independent residential home appliance repair service in Hyderabad for washing machines, water geysers, air conditioners, and microwave ovens within 20 km of Charminar.",
     areaServed: confirmedAreas.map((locality) => ({
       "@type": "Place",
       name: `${locality.name}, Hyderabad, Telangana`,
@@ -52,7 +52,8 @@ export function buildBaseSiteSchema() {
     },
     knowsAbout: [
       "Washing Machine Repair",
-      "Refrigerator Repair",
+      "Geyser Repair",
+      "Water Heater Repair",
       "Air Conditioner Repair",
       "Microwave Oven Repair",
     ],

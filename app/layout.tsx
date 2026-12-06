@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: `%s | ${getSiteTitleSuffix()}`,
   },
   description:
-    "Looking for reliable washing machine, refrigerator, AC or microwave oven repair in Hyderabad? Contact our team for doorstep appliance repair enquiries across Hyderabad.",
+    "Looking for reliable washing machine, geyser, AC or microwave oven repair in Hyderabad? Contact AS Appliance Repair for doorstep service around Charminar and within 20 km across Hyderabad.",
   verification: BUSINESS_CONFIG.googleSiteVerification
     ? {
         google: BUSINESS_CONFIG.googleSiteVerification,

@@ -26,7 +26,7 @@ const KEY_TO_FORM_APPLIANCE: Record<
   (typeof APPLIANCE_OPTIONS)[number]
 > = {
   "washing-machine": "Washing Machine",
-  refrigerator: "Refrigerator / Fridge",
+  geyser: "Geyser / Water Heater",
   ac: "Air Conditioner (AC)",
   microwave: "Microwave Oven",
 };

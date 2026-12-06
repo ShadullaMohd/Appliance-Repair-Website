@@ -7,7 +7,7 @@ import { getBlogPostsBySlugs } from "@/lib/blog";
 
 const FEATURED_SLUGS = [
   "common-washing-machine-problems-and-solutions",
-  "why-is-your-refrigerator-not-cooling",
+  "why-is-your-geyser-not-heating-water",
   "when-should-you-service-your-ac",
   "common-microwave-oven-problems",
 ];
