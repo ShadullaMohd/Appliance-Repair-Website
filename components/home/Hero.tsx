@@ -1,10 +1,33 @@
 import Image from "next/image";
-import { CalendarCheck2, CheckCircle2, Clock, MapPin } from "lucide-react";
+import {
+  CalendarCheck2,
+  CheckCircle2,
+  Clock,
+  IndianRupee,
+  MapPin,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import { ActionLinkButton } from "@/components/common/Button";
 import { CallButton } from "@/components/common/CallButton";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 import { QuickAreaServiceFinder } from "@/components/common/QuickAreaServiceFinder";
 import { BUSINESS_CONFIG } from "@/lib/constants";
+
+const HERO_OFFER_HIGHLIGHTS = [
+  {
+    label: "Flat ₹199 doorstep inspection charge",
+    Icon: IndianRupee,
+  },
+  {
+    label: "90-day warranty on repair & replaced parts",
+    Icon: ShieldCheck,
+  },
+  {
+    label: "Fast same-day doorstep service",
+    Icon: Zap,
+  },
+] as const;
 
 export function Hero() {
   return (
@@ -29,8 +52,27 @@ export function Hero() {
               within 20 km.
             </p>
 
+            {/* Key Service Offer Highlights */}
+            <ul
+              className="mt-5 flex flex-wrap gap-2.5"
+              aria-label="Key service highlights"
+            >
+              {HERO_OFFER_HIGHLIGHTS.map(({ label, Icon }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#0F2A4A]"
+                >
+                  <Icon
+                    className="h-4 w-4 shrink-0 text-[#1D4ED8]"
+                    aria-hidden="true"
+                  />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+
             {/* Primary & Secondary Conversion CTAs */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <ActionLinkButton
                 href="#book-repair"
                 variant="primary"
