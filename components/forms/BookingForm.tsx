@@ -198,23 +198,26 @@ export function BookingForm({
     exactLocationUrl?: string;
     additionalDetails?: string;
   }): string {
-    return [
-      fields.referenceId
-        ? `Hello ${BUSINESS_CONFIG.name}, I submitted a service enquiry (Ref: ${fields.referenceId}).`
-        : `Hello ${BUSINESS_CONFIG.name}, I need appliance repair service in Hyderabad.`,
-      fields.customerName ? `Name: ${fields.customerName}` : "",
-      fields.phoneNumber ? `Phone: ${fields.phoneNumber}` : "",
-      fields.appliance ? `Appliance: ${fields.appliance}` : "",
-      fields.problem ? `Issue: ${fields.problem}` : "",
-      fields.area ? `Area: ${fields.area}, Hyderabad` : "",
-      fields.preferredDate ? `Preferred Date: ${fields.preferredDate}` : "",
-      fields.exactLocationUrl
-        ? `Exact Location: ${fields.exactLocationUrl}`
-        : "",
-      fields.additionalDetails ? `Notes: ${fields.additionalDetails}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const headerLine = fields.referenceId
+      ? `Hello ${BUSINESS_CONFIG.name}, I submitted a service enquiry (Ref: ${fields.referenceId}).`
+      : `Hello ${BUSINESS_CONFIG.name}, I need appliance repair service in Hyderabad.`;
+
+    const detailRows: Array<[string, string | undefined]> = [
+      ["Name", fields.customerName],
+      ["Phone", fields.phoneNumber],
+      ["Appliance", fields.appliance],
+      ["Issue", fields.problem],
+      ["Area", fields.area ? `${fields.area}, Hyderabad` : undefined],
+      ["Preferred Date", fields.preferredDate],
+      ["Exact Location", fields.exactLocationUrl],
+      ["Notes", fields.additionalDetails],
+    ];
+
+    const formattedDetails = detailRows
+      .filter(([, value]) => Boolean(value?.trim()))
+      .map(([label, value]) => `*${label}:* ${value?.trim()}`);
+
+    return [headerLine, ...formattedDetails].join("\n");
   }
 
   const problemOptions =
